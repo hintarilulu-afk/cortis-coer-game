@@ -811,6 +811,14 @@ function renderMartinSpotlight() {
     resetBtn.classList.toggle('hidden', !customPhoto);
   }
 }
+document.addEventListener('click', function (e) {
+  const pill = e.target.closest('.member-pill');
+  if (!pill) return;
+  const memberName = pill.dataset.member;
+  if (memberName) {
+    selectMember(memberName);
+  }
+});
 
 
     
