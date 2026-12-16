@@ -167,4 +167,1369 @@
           M★
         </div>
         <div>
-          <h1 class="font-display font-extrabold
+          <h1 class="font-display font-extrabold text-sm sm:text-base text-white leading-none">
+            CORTIS <span class="text-[#39ff14]">UNIVERSE</span>
+          </h1>
+          <p class="text-[11px] text-[#fbbf24] font-bold mt-0.5">Martin Bias Edition • COER 💚</p>
+        </div>
+      </div>
+
+      <!-- Contador de Puntos COER -->
+      <div class="flex items-center gap-2 bg-[#121c16] border border-[#39ff14]/50 px-3 py-1.5 rounded-xl">
+        <span class="text-sm">💚</span>
+        <div>
+          <div class="text-[9px] uppercase tracking-wider text-slate-400 leading-none">Puntos COER</div>
+          <div id="pointsDisplay" class="font-display font-extrabold text-[#39ff14] text-base leading-tight">350</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================= -->
+  <!-- RINCÓN DE MARTIN (BIAS SPOTLIGHT BANNER)                -->
+  <!-- ======================================================= -->
+  <section class="max-w-3xl w-full mx-auto px-4 pt-3">
+    <div class="bg-gradient-to-r from-[#132219] via-[#17261c] to-[#231d0e] border border-[#fbbf24]/50 rounded-3xl p-3.5 sm:p-4 flex items-center gap-3.5 sm:gap-4 shadow-lg">
+      <!-- Marco Polaroid de Martin (Ilustración SVG o Foto subida por la usuaria) -->
+      <div class="shrink-0 bg-white p-1.5 pb-3 rounded-xl shadow-md w-24 sm:w-28 text-center">
+        <div id="martinSpotlightFrame" class="w-full aspect-square rounded-lg overflow-hidden bg-[#101c15] flex items-center justify-center">
+          <!-- Renderizado por JS (SVG de Martin o foto personalizada) -->
+        </div>
+        <div class="font-hand text-black font-bold text-sm leading-none mt-1.5">My Bias Martin ★</div>
+      </div>
+
+      <!-- Info y mensaje diario de Martin -->
+      <div class="flex-1 min-w-0">
+        <div class="flex flex-wrap items-center gap-1.5 mb-1">
+          <span class="px-2 py-0.5 rounded-full bg-[#fbbf24]/20 text-[#fbbf24] text-[10px] font-extrabold uppercase tracking-wider">
+            👑 Rincón de Martin
+          </span>
+          <span class="text-[11px] text-[#39ff14] font-bold">Líder • CORTIS</span>
+        </div>
+
+        <p id="martinDailyQuote" class="text-xs sm:text-sm text-slate-100 italic leading-snug mb-2.5">
+          "¡Hola COER! Hoy vamos a colorear fuera de las líneas juntos. ¡Tú puedes con todo!"
+        </p>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="nextMartinQuote()" class="tap-btn px-2.5 py-1.5 rounded-xl bg-[#1e3326] border border-[#39ff14]/40 text-[#39ff14] text-[11px] font-bold">
+            💌 Otro mensaje
+          </button>
+
+          <label class="tap-btn px-2.5 py-1.5 rounded-xl bg-[#fbbf24]/20 border border-[#fbbf24]/60 text-[#fbbf24] text-[11px] font-bold cursor-pointer">
+            📷 Poner mi foto de Martin
+            <input type="file" accept="image/*" class="hidden" onchange="handleMartinCustomPhoto(event)" />
+          </label>
+
+          <button type="button" id="resetMartinPhotoBtn" onclick="resetMartinCustomPhoto()" class="hidden tap-btn px-2 py-1.5 rounded-xl bg-white/10 text-slate-300 text-[10px] font-bold">
+            ↺ Ilustración
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================= -->
+  <!-- NAVEGACIÓN PRINCIPAL (4 PESTAÑAS)                       -->
+  <!-- ======================================================= -->
+  <nav class="max-w-3xl w-full mx-auto px-4 pt-3 pb-2">
+    <div class="grid grid-cols-4 gap-1.5 sm:gap-2">
+      <button type="button" id="btn-tab-wordsearch" onclick="openTab('wordsearch')" class="tap-btn nav-tab active py-2.5 px-1 rounded-2xl flex flex-col items-center justify-center gap-0.5 text-[11px] sm:text-xs font-bold">
+        <span class="text-base sm:text-lg">🔤</span>
+        <span>Sopa Letras</span>
+      </button>
+      <button type="button" id="btn-tab-reflex" onclick="openTab('reflex')" class="tap-btn nav-tab py-2.5 px-1 rounded-2xl flex flex-col items-center justify-center gap-0.5 text-[11px] sm:text-xs font-bold">
+        <span class="text-base sm:text-lg">⚡</span>
+        <span>Color Tap</span>
+      </button>
+      <button type="button" id="btn-tab-trivia" onclick="openTab('trivia')" class="tap-btn nav-tab py-2.5 px-1 rounded-2xl flex flex-col items-center justify-center gap-0.5 text-[11px] sm:text-xs font-bold">
+        <span class="text-base sm:text-lg">🧠</span>
+        <span>Trivia COER</span>
+      </button>
+      <button type="button" id="btn-tab-gacha" onclick="openTab('gacha')" class="tap-btn nav-tab py-2.5 px-1 rounded-2xl flex flex-col items-center justify-center gap-0.5 text-[11px] sm:text-xs font-bold">
+        <span class="text-base sm:text-lg">🃏</span>
+        <span>Álbum <span id="badgeCount" class="text-[9px] text-[#39ff14]">(0/18)</span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ======================================================= -->
+  <!-- CONTENIDO PRINCIPAL                                     -->
+  <!-- ======================================================= -->
+  <main class="flex-1 max-w-3xl w-full mx-auto px-4 py-2 flex flex-col">
+
+    <!-- ===================================================== -->
+    <!-- PESTAÑA 1: SOPA DE LETRAS CORTIS (10x10 TÁCTIL)       -->
+    <!-- ===================================================== -->
+    <section id="view-wordsearch" class="flex-1 flex flex-col gap-3">
+      <div class="bg-[#101914] border border-[#1f3026] rounded-3xl p-4 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <h2 class="font-display text-lg sm:text-xl font-extrabold text-white">
+              Sopa de Letras <span class="text-[#39ff14]">CORTIS</span>
+            </h2>
+            <p class="text-xs text-slate-300">Desliza tu dedo sobre las letras o toca la primera y la última letra.</p>
+          </div>
+          <div class="text-xs font-extrabold px-3 py-1 rounded-full bg-[#172e1e] border border-[#39ff14]/40 text-[#39ff14]">
+            Encontradas: <span id="wsProgressText">0 / 8</span>
+          </div>
+        </div>
+
+        <!-- Controles de Pista y Nuevo Tablero -->
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <button type="button" onclick="useWordSearchHint()" class="tap-btn px-3.5 py-2 rounded-xl bg-[#29200a] border border-[#fbbf24]/50 text-[#fbbf24] text-xs font-bold">
+            💡 Pista (-15 💚)
+          </button>
+          <span id="wsToast" class="text-xs font-bold text-[#39ff14] text-center"></span>
+          <button type="button" onclick="initWordSearch()" class="tap-btn px-3.5 py-2 rounded-xl bg-[#18291f] border border-[#39ff14]/40 text-white text-xs font-bold">
+            🔄 Nueva Sopa
+          </button>
+        </div>
+
+        <!-- Tablero 10x10 -->
+        <div id="wsGrid" class="grid grid-cols-10 gap-1 sm:gap-1.5 max-w-sm w-full mx-auto aspect-square bg-[#0b120e] p-2 rounded-2xl border border-[#213328]">
+          <!-- 100 celdas generadas por JS -->
+        </div>
+
+        <!-- Lista de Palabras a Buscar -->
+        <div class="mt-4">
+          <div class="text-[11px] uppercase tracking-wider text-slate-400 font-bold mb-2">Palabras escondidas (+20 💚 c/u):</div>
+          <div id="wsWordChips" class="flex flex-wrap gap-1.5 justify-center">
+            <!-- Badges de palabras -->
+          </div>
+        </div>
+
+        <!-- Banner de Victoria de Sopa de Letras -->
+        <div id="wsWinBanner" class="hidden mt-4 p-4 rounded-2xl bg-[#16331e] border-2 border-[#39ff14] text-center">
+          <div class="font-display text-lg font-extrabold text-[#39ff14]">🎉 ¡Sopa Completada! (+100 💚 Bono)</div>
+          <p class="text-xs text-slate-200 mt-1 mb-3">¡Encontraste todas las palabras de CORTIS y Martin!</p>
+          <button type="button" onclick="initWordSearch()" class="tap-btn btn-neon px-6 py-2.5 rounded-xl text-xs uppercase">
+            Jugar Otra Sopa de Letras 🔄
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- PESTAÑA 2: COLOR TAP REFLEX (MARTIN DOUBLE COMBO)     -->
+    <!-- ===================================================== -->
+    <section id="view-reflex" class="hidden flex-1 flex-col gap-3">
+      <div class="bg-[#101914] border border-[#1f3026] rounded-3xl p-4 sm:p-5 flex-1 flex flex-col">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <div>
+            <h2 class="font-display text-lg sm:text-xl font-extrabold text-white">
+              Color Tap <span class="text-[#39ff14]">Reflex</span>
+            </h2>
+            <p class="text-xs text-slate-300">¡Toca rápido! Si sale <strong class="text-[#fbbf24]">Martin 👑</strong> ganas doble combo.</p>
+          </div>
+          <div id="reflexFeedbackChip" class="text-xs font-extrabold px-3 py-1 rounded-full bg-[#172e1e] text-[#39ff14]">
+            ¡Listo!
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2 mb-4">
+          <div class="bg-[#0b120e] border border-[#213328] rounded-2xl p-2.5 text-center">
+            <div class="text-[10px] uppercase text-slate-400">Puntos</div>
+            <div id="reflexScore" class="font-display text-lg sm:text-xl font-extrabold text-white">0</div>
+          </div>
+          <div class="bg-[#0b120e] border border-[#39ff14]/40 rounded-2xl p-2.5 text-center">
+            <div class="text-[10px] uppercase text-[#39ff14]">Combo</div>
+            <div id="reflexCombo" class="font-display text-lg sm:text-xl font-extrabold text-[#39ff14]">0x</div>
+          </div>
+          <div class="bg-[#0b120e] border border-[#ff3b5c]/40 rounded-2xl p-2.5 text-center">
+            <div class="text-[10px] uppercase text-[#ff3b5c]">Tiempo</div>
+            <div id="reflexTimer" class="font-display text-lg sm:text-xl font-extrabold text-[#ff3b5c]">30s</div>
+          </div>
+        </div>
+
+        <!-- Tablero 3x3 -->
+        <div class="grid grid-cols-3 gap-2.5 max-w-sm w-full mx-auto my-auto aspect-square">
+          <button type="button" onclick="tapReflexCell(0)" id="rcell-0" class="reflex-cell rounded-2xl flex flex-col items-center justify-center p-1"></button>
+          <button type="button" onclick="tapReflexCell(1)" id="rcell-1" class="reflex-cell rounded-2xl flex flex-col items-center justify-center p-1"></button>
+          <button type="button" onclick="tapReflexCell(2)" id="rcell-2" class="reflex-cell rounded-2xl flex flex-col items-center justify-center p-1"></button>
+          <button type="button" onclick="tapReflexCell(3)" id="rcell-3" class="reflex-cell rounded-2xl flex flex-col items-center justify-center p-1"></button>
+          <button type="button" onclick="tapReflexCell(4)" id="rcell-4" class="reflex-cell rounded-2xl flex flex-col items-center justify-center p-1"></button>
+          <button type="button" onclick="tapReflexCell(5)" id="rcell-5" class="reflex-cell rounded-2xl flex flex-col items-center justify-center p-1"></button>
+          <button type="button" onclick="tapReflexCell(6)" id="rcell-6" class="reflex-cell rounded-2xl flex flex-col items-center justify-center p-1"></button>
+          <button type="button" onclick="tapReflexCell(7)" id="rcell-7" class="reflex-cell rounded-2xl flex flex-col items-center justify-center p-1"></button>
+          <button type="button" onclick="tapReflexCell(8)" id="rcell-8" class="reflex-cell rounded-2xl flex flex-col items-center justify-center p-1"></button>
+        </div>
+
+        <div class="mt-4 text-center">
+          <p id="reflexResultBanner" class="hidden text-xs sm:text-sm font-bold text-[#39ff14] mb-2"></p>
+          <button type="button" id="reflexStartBtn" onclick="startReflexGame()" class="tap-btn btn-neon w-full sm:w-auto px-8 py-3.5 rounded-2xl text-sm uppercase tracking-wider">
+            ¡Empezar Ronda (30s)! ⚡
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- PESTAÑA 3: TRIVIA COER (12 PREGUNTAS)                 -->
+    <!-- ===================================================== -->
+    <section id="view-trivia" class="hidden flex-1 flex-col">
+      <div id="triviaIntro" class="bg-[#101914] border border-[#1f3026] rounded-3xl p-6 text-center my-auto">
+        <span class="inline-block px-3 py-1 rounded-full bg-[#39ff14]/15 text-[#39ff14] text-xs font-bold mb-3">
+          QUIZ OFICIAL PARA COER
+        </span>
+        <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white mb-2">
+          ¿Qué tanto conoces a <span class="text-[#39ff14]">CORTIS</span>?
+        </h2>
+        <p class="text-slate-300 text-sm mb-5 max-w-md mx-auto">
+          Responde 12 preguntas sobre <strong>Martin, Juhoon, James, Seonghyeon y Keonho</strong>, y sus temas <em>Color Outside the Lines</em>, <em>GreenGreen</em>, <em>Young Crooks</em>, <em>GO!</em> y <em>RedRed</em>.
+        </p>
+
+        <button type="button" onclick="startTriviaGame()" class="tap-btn btn-neon w-full sm:w-auto px-8 py-4 rounded-2xl text-base uppercase tracking-wide">
+          ¡Comenzar Trivia! 🚀
+        </button>
+      </div>
+
+      <div id="triviaPlay" class="hidden flex-col gap-3">
+        <div class="bg-[#101914] border border-[#1f3026] rounded-2xl p-3.5 flex items-center justify-between">
+          <span id="triviaStepLabel" class="text-xs font-bold text-slate-300 bg-[#17261d] px-3 py-1 rounded-xl">Pregunta 1 / 12</span>
+          <span id="triviaStreakLabel" class="text-xs font-bold text-[#fbbf24]">🔥 Racha: 0</span>
+          <span id="triviaEarnedLabel" class="text-xs font-extrabold text-[#39ff14]">+0 💚</span>
+        </div>
+
+        <div class="bg-[#101914] border border-[#1f3026] rounded-3xl p-5">
+          <span id="triviaTopicTag" class="inline-block text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-lg bg-[#ff3b5c]/20 text-[#ff3b5c] mb-2">
+            CORTIS
+          </span>
+          <h3 id="triviaQTitle" class="font-display text-lg sm:text-xl font-bold text-white mb-4 leading-snug">
+            Pregunta aquí
+          </h3>
+
+          <div id="triviaAnswersBox" class="grid grid-cols-1 gap-2.5"></div>
+
+          <div id="triviaNextArea" class="hidden mt-4 p-4 rounded-2xl border">
+            <p id="triviaExplainText" class="text-xs sm:text-sm font-medium mb-3"></p>
+            <button type="button" onclick="goNextQuestion()" class="tap-btn btn-neon w-full py-3 rounded-xl text-sm uppercase">
+              Siguiente Pregunta ➔
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="triviaEnd" class="hidden bg-[#101914] border border-[#39ff14]/40 rounded-3xl p-6 text-center my-auto">
+        <div class="text-4xl mb-2">🏆</div>
+        <h2 class="font-display text-2xl font-extrabold text-white mb-1">¡Trivia Completada!</h2>
+        <p id="triviaEndSummary" class="text-sm text-slate-300 mb-5">¡Eres un orgullo para COER!</p>
+
+        <div class="grid grid-cols-2 gap-3 max-w-xs mx-auto mb-6">
+          <div class="bg-[#17261d] rounded-2xl p-3">
+            <div class="text-xs text-slate-400">Aciertos</div>
+            <div id="triviaEndCorrect" class="font-display text-xl font-extrabold text-white">10/12</div>
+          </div>
+          <div class="bg-[#16331e] border border-[#39ff14]/40 rounded-2xl p-3">
+            <div class="text-xs text-[#39ff14]">Ganaste</div>
+            <div id="triviaEndPoints" class="font-display text-xl font-extrabold text-[#39ff14]">+250 💚</div>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row justify-center gap-3">
+          <button type="button" onclick="startTriviaGame()" class="tap-btn btn-neon px-6 py-3.5 rounded-2xl text-sm uppercase">
+            Jugar Otra Vez 🔄
+          </button>
+          <button type="button" onclick="openTab('gacha')" class="tap-btn btn-gold px-6 py-3.5 rounded-2xl text-sm uppercase">
+            Abrir Sobres Martin 👑
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- PESTAÑA 4: ÁLBUM ILUSTRADO Y SOBRES (18 PHOTOCARDS)   -->
+    <!-- ===================================================== -->
+    <section id="view-gacha" class="hidden flex-1 flex-col gap-4">
+      <!-- Tienda de Sobres -->
+      <div class="bg-[#101914] border border-[#fbbf24]/40 rounded-3xl p-4 sm:p-5">
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="text-center sm:text-left">
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#fbbf24]/20 text-[#fbbf24] text-[11px] font-bold mb-1">
+              18 PHOTOCARDS ILUSTRADAS • 6 DE MARTIN
+            </span>
+            <h2 class="font-display text-xl sm:text-2xl font-extrabold text-white">
+              Sobres <span class="text-[#39ff14]">CORTIS</span> & Martin VIP
+            </h2>
+            <p class="text-xs text-slate-300 mt-1">
+              Abre sobres ilustrados de <strong>Martin, Juhoon 👻, James, Seonghyeon y Keonho</strong>. ¡Toca cualquier carta desbloqueada para abrir el Visor Polaroid y girarla!
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-2 w-full sm:w-auto shrink-0">
+            <button type="button" onclick="buyPhotocardPack('normal')" class="tap-btn btn-neon px-5 py-3 rounded-2xl text-xs sm:text-sm flex items-center justify-between sm:justify-center gap-2">
+              <span>Sobre COER Normal</span>
+              <span class="bg-black/20 px-2 py-0.5 rounded-lg text-xs">100 💚</span>
+            </button>
+            <button type="button" onclick="buyPhotocardPack('martin')" class="tap-btn btn-gold px-5 py-3 rounded-2xl text-xs sm:text-sm flex items-center justify-between sm:justify-center gap-2">
+              <span>👑 Sobre Martin Garantizado</span>
+              <span class="bg-black/20 px-2 py-0.5 rounded-lg text-xs">180 💚</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="gachaAlert" class="hidden mt-3 p-3 rounded-xl bg-[#ff3b5c]/20 border border-[#ff3b5c] text-xs font-bold text-center text-white"></div>
+      </div>
+
+      <!-- Carta Recién Obtenida -->
+      <div id="newPullBox" class="hidden bg-[#15291c] border-2 border-[#fbbf24] rounded-3xl p-4 text-center">
+        <div class="flex items-center justify-between mb-3">
+          <span class="font-display font-extrabold text-sm sm:text-base text-[#fbbf24]">✨ ¡Nueva Photocard Desbloqueada!</span>
+          <button type="button" onclick="closeNewPullBox()" class="tap-btn px-3 py-1 rounded-xl bg-white/10 text-xs font-bold text-white">
+            Cerrar ✕
+          </button>
+        </div>
+        <div id="newPullCardSlot" class="max-w-[230px] mx-auto"></div>
+      </div>
+
+      <!-- Álbum / Binder -->
+      <div class="bg-[#101914] border border-[#1f3026] rounded-3xl p-4 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <h3 class="font-display text-base sm:text-lg font-extrabold text-white">Mi Álbum Ilustrado COER</h3>
+            <p class="text-xs text-slate-400">Colección: <span id="binderCountLabel" class="text-[#39ff14] font-bold">0 / 18</span> • Toca una carta para verla en grande</p>
+          </div>
+
+          <div class="flex flex-wrap gap-1.5" id="memberFilters">
+            <button type="button" onclick="setMemberFilter('ALL')" class="tap-btn filter-btn px-2.5 py-1 rounded-xl text-xs font-bold bg-[#39ff14] text-black">Todos</button>
+            <button type="button" onclick="setMemberFilter('Martin')" class="tap-btn filter-btn px-2.5 py-1 rounded-xl text-xs font-bold bg-[#17261d] text-[#fbbf24]">👑 Martin</button>
+            <button type="button" onclick="setMemberFilter('Juhoon')" class="tap-btn filter-btn px-2.5 py-1 rounded-xl text-xs font-bold bg-[#17261d] text-slate-300">Juhoon 👻</button>
+            <button type="button" onclick="setMemberFilter('James')" class="tap-btn filter-btn px-2.5 py-1 rounded-xl text-xs font-bold bg-[#17261d] text-slate-300">James</button>
+            <button type="button" onclick="setMemberFilter('Seonghyeon')" class="tap-btn filter-btn px-2.5 py-1 rounded-xl text-xs font-bold bg-[#17261d] text-slate-300">Seonghyeon</button>
+            <button type="button" onclick="setMemberFilter('Keonho')" class="tap-btn filter-btn px-2.5 py-1 rounded-xl text-xs font-bold bg-[#17261d] text-slate-300">Keonho</button>
+          </div>
+        </div>
+
+        <div id="binderGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+          <!-- Renderizado dinámico -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ======================================================= -->
+  <!-- MODAL VISOR POLAROID (SOLO AL TOCAR UNA CARTA)          -->
+  <!-- ======================================================= -->
+  <div id="polaroidModal" class="hidden fixed inset-0 z-50 bg-black/85 p-4 flex items-center justify-center">
+    <div class="bg-[#111b15] border-2 border-[#fbbf24] rounded-3xl max-w-sm w-full p-4 sm:p-5 shadow-2xl">
+      <div class="flex items-center justify-between mb-3">
+        <span id="modalRarityBadge" class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-[#fbbf24] text-black">★ SSR</span>
+        <button type="button" onclick="closePolaroidModal()" class="tap-btn px-3 py-1 rounded-xl bg-white/10 text-white text-xs font-bold">
+          Cerrar ✕
+        </button>
+      </div>
+
+      <!-- Frente o Reverso de la Polaroid -->
+      <div id="polaroidBody" onclick="flipPolaroidModal()" class="cursor-pointer">
+        <!-- Renderizado por JS -->
+      </div>
+
+      <div class="mt-3 flex flex-col gap-2">
+        <button type="button" onclick="flipPolaroidModal()" class="tap-btn btn-neon w-full py-2.5 rounded-xl text-xs uppercase">
+          ↻ Girar Polaroid (Ver Mensaje / Frente)
+        </button>
+
+        <label class="tap-btn w-full py-2.5 rounded-xl bg-[#1b2e23] border border-[#fbbf24]/50 text-[#fbbf24] text-xs font-bold text-center cursor-pointer">
+          📷 Personalizar esta carta con foto de mi galería
+          <input type="file" accept="image/*" class="hidden" onchange="handleCardCustomPhoto(event)" />
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <footer class="text-center py-3 px-4 text-[11px] text-slate-500 border-t border-[#18261e]">
+    Hecho con 💚 y 👑 para <span class="text-[#39ff14] font-bold">COER</span> • CORTIS Martin Bias Edition
+  </footer>
+
+  <!-- ======================================================= -->
+  <!-- JAVASCRIPT LIGERO, SÍNCRONO E ILUSTRACIONES SVG         -->
+  <!-- ======================================================= -->
+  <script>
+    /***********************************************************
+     * 1. RETRATOS ILUSTRADOS SVG ESTILO MANHWA / K-POP
+     ***********************************************************/
+    function getMemberPortraitSVG(member, variant = 1) {
+      if (member === 'Martin') {
+        const bgGrad = variant === 2
+          ? 'linear-gradient(160deg, #3b2608 0%, #162e1e 100%)'
+          : variant === 3
+          ? 'linear-gradient(160deg, #1b3822 0%, #3a1420 100%)'
+          : 'linear-gradient(160deg, #163320 0%, #0d1712 100%)';
+        return `
+          <svg viewBox="0 0 200 200" class="w-full h-full block" style="background:${bgGrad}">
+            <!-- Aura dorada y verde neón -->
+            <circle cx="100" cy="95" r="72" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="6 4" opacity="0.75"/>
+            <circle cx="100" cy="95" r="60" fill="#39ff14" opacity="0.12"/>
+            <!-- Destellos y llamas -->
+            <path d="M28 52 L33 62 L43 67 L33 72 L28 82 L23 72 L13 67 L23 62 Z" fill="#fbbf24"/>
+            <path d="M170 40 L173 47 L180 50 L173 53 L170 60 L167 53 L160 50 L167 47 Z" fill="#39ff14"/>
+            <!-- Chaqueta escénica -->
+            <path d="M40 200 C46 155, 70 144, 100 144 C130 144, 154 155, 160 200 Z" fill="#131916" stroke="#fbbf24" stroke-width="2.5"/>
+            <path d="M82 145 L100 176 L118 145" fill="none" stroke="#39ff14" stroke-width="3"/>
+            <!-- Cuello y rostro estilo manhwa -->
+            <rect x="89" y="122" width="22" height="26" rx="8" fill="#f7d3ba"/>
+            <path d="M68 86 C68 56, 132 56, 132 86 C132 114, 116 132, 100 132 C84 132, 68 114, 68 86 Z" fill="#fde0cc"/>
+            <!-- Cabello estilizado con mechón verde/dorado -->
+            <path d="M62 88 C58 46, 95 34, 128 46 C142 52, 144 74, 136 92 C132 74, 120 66, 104 68 C88 70, 76 76, 62 88 Z" fill="#181c1a"/>
+            <path d="M84 44 C98 42, 114 48, 122 62 C110 56, 96 54, 84 44 Z" fill="#39ff14"/>
+            <!-- Ojos carismáticos -->
+            <ellipse cx="86" cy="92" rx="5" ry="3.5" fill="#141816"/>
+            <ellipse cx="114" cy="92" rx="5" ry="3.5" fill="#141816"/>
+            <circle cx="87.5" cy="91" r="1.4" fill="#ffffff"/>
+            <circle cx="115.5" cy="91" r="1.4" fill="#ffffff"/>
+            <!-- Cejas definidas y sonrisa confiada -->
+            <path d="M78 84 L93 86" stroke="#181c1a" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M107 86 L122 84" stroke="#181c1a" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M92 112 Q101 118 110 111" fill="none" stroke="#c96b63" stroke-width="2.5" stroke-linecap="round"/>
+            <!-- Corona y micrófono de líder -->
+            <path d="M84 35 L90 23 L100 32 L110 23 L116 35 Z" fill="#fbbf24"/>
+            <circle cx="138" cy="148" r="9" fill="#39ff14" stroke="#0b120e" stroke-width="2"/>
+            <rect x="135" y="156" width="6" height="26" rx="3" fill="#94a3b8"/>
+          </svg>
+        `;
+      }
+
+      if (member === 'Juhoon') {
+        return `
+          <svg viewBox="0 0 200 200" class="w-full h-full block" style="background:linear-gradient(160deg, #132e2c 0%, #121824 100%)">
+            <circle cx="100" cy="96" r="66" fill="#00e5ff" opacity="0.12"/>
+            <!-- Sudadera pastel/esmeralda -->
+            <path d="M44 200 C50 156, 72 146, 100 146 C128 146, 150 156, 156 200 Z" fill="#1d3b38" stroke="#00e5ff" stroke-width="2.5"/>
+            <rect x="90" y="122" width="20" height="26" rx="8" fill="#f7d3ba"/>
+            <path d="M69 88 C69 58, 131 58, 131 88 C131 114, 115 131, 100 131 C85 131, 69 114, 69 88 Z" fill="#fde0cc"/>
+            <!-- Cabello suave -->
+            <path d="M63 90 C62 48, 138 48, 137 90 C128 72, 114 68, 100 68 C86 68, 72 72, 63 90 Z" fill="#2b2638"/>
+            <circle cx="86" cy="93" r="4.5" fill="#1e1b29"/>
+            <circle cx="114" cy="93" r="4.5" fill="#1e1b29"/>
+            <circle cx="87.5" cy="91.5" r="1.5" fill="#ffffff"/>
+            <circle cx="115.5" cy="91.5" r="1.5" fill="#ffffff"/>
+            <path d="M93 111 Q100 117 107 111" fill="none" stroke="#d9777f" stroke-width="2.5" stroke-linecap="round"/>
+            <!-- Fantasmita tierno flotando al lado de Juhoon -->
+            <path d="M150 56 C150 42, 174 42, 174 56 L174 76 L168 71 L162 76 L156 71 L150 76 Z" fill="#ffffff" opacity="0.92"/>
+            <circle cx="158" cy="56" r="2" fill="#0b120e"/>
+            <circle cx="166" cy="56" r="2" fill="#0b120e"/>
+            <!-- Cámara retro -->
+            <rect x="24" y="138" width="34" height="24" rx="6" fill="#00e5ff" stroke="#ffffff" stroke-width="2"/>
+            <circle cx="41" cy="150" r="6" fill="#0b120e"/>
+          </svg>
+        `;
+      }
+
+      if (member === 'James') {
+        return `
+          <svg viewBox="0 0 200 200" class="w-full h-full block" style="background:linear-gradient(160deg, #36121c 0%, #121714 100%)">
+            <circle cx="100" cy="96" r="66" fill="#ff3b5c" opacity="0.15"/>
+            <path d="M42 200 C48 156, 72 146, 100 146 C128 146, 152 156, 158 200 Z" fill="#261318" stroke="#ff3b5c" stroke-width="2.5"/>
+            <rect x="90" y="122" width="20" height="26" rx="8" fill="#f5cca8"/>
+            <path d="M68 88 C68 58, 132 58, 132 88 C132 115, 116 131, 100 131 C84 131, 68 115, 68 88 Z" fill="#fbd8bc"/>
+            <path d="M62 86 C64 46, 136 46, 138 86 L124 72 L100 76 L76 72 Z" fill="#17171a"/>
+            <!-- Lentes estilo streetwear -->
+            <rect x="73" y="84" width="22" height="12" rx="4" fill="#ff3b5c" opacity="0.88"/>
+            <rect x="105" y="84" width="22" height="12" rx="4" fill="#ff3b5c" opacity="0.88"/>
+            <line x1="95" y1="89" x2="105" y2="89" stroke="#ffffff" stroke-width="2"/>
+            <path d="M92 112 L109 110" stroke="#c96b63" stroke-width="2.5" stroke-linecap="round"/>
+            <polygon points="34,46 42,60 26,60" fill="#ff3b5c"/>
+            <polygon points="166,126 176,142 156,142" fill="#39ff14"/>
+          </svg>
+        `;
+      }
+
+      if (member === 'Seonghyeon') {
+        return `
+          <svg viewBox="0 0 200 200" class="w-full h-full block" style="background:linear-gradient(160deg, #142238 0%, #101815 100%)">
+            <circle cx="100" cy="96" r="66" fill="#60a5fa" opacity="0.14"/>
+            <path d="M44 200 C50 156, 72 146, 100 146 C128 146, 150 156, 156 200 Z" fill="#172336" stroke="#60a5fa" stroke-width="2.5"/>
+            <rect x="90" y="122" width="20" height="26" rx="8" fill="#f7d3ba"/>
+            <path d="M69 88 C69 58, 131 58, 131 88 C131 114, 115 131, 100 131 C85 131, 69 114, 69 88 Z" fill="#fde0cc"/>
+            <!-- Cabello plateado -->
+            <path d="M62 88 C62 46, 138 46, 138 88 C126 70, 112 66, 100 72 C88 66, 74 70, 62 88 Z" fill="#cbd5e1"/>
+            <ellipse cx="86" cy="93" rx="4.5" ry="3.5" fill="#1e293b"/>
+            <ellipse cx="114" cy="93" rx="4.5" ry="3.5" fill="#1e293b"/>
+            <path d="M93 112 Q100 116 107 112" fill="none" stroke="#c96b63" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M162 44 L166 54 L176 58 L166 62 L162 72 L158 62 L148 58 L158 54 Z" fill="#60a5fa"/>
+          </svg>
+        `;
+      }
+
+      // Keonho
+      return `
+        <svg viewBox="0 0 200 200" class="w-full h-full block" style="background:linear-gradient(160deg, #2b1638 0%, #101a14 100%)">
+          <circle cx="100" cy="96" r="66" fill="#e879f9" opacity="0.14"/>
+          <path d="M44 200 C50 156, 72 146, 100 146 C128 146, 150 156, 156 200 Z" fill="#261733" stroke="#e879f9" stroke-width="2.5"/>
+          <rect x="90" y="122" width="20" height="26" rx="8" fill="#f7d3ba"/>
+          <path d="M69 88 C69 58, 131 58, 131 88 C131 114, 115 131, 100 131 C85 131, 69 114, 69 88 Z" fill="#fde0cc"/>
+          <path d="M63 88 C64 46, 136 46, 137 88 C126 72, 112 68, 100 68 C88 68, 74 72, 63 88 Z" fill="#271c30"/>
+          <circle cx="86" cy="93" r="4.5" fill="#18121e"/>
+          <circle cx="114" cy="93" r="4.5" fill="#18121e"/>
+          <circle cx="87.5" cy="91.5" r="1.5" fill="#ffffff"/>
+          <circle cx="115.5" cy="91.5" r="1.5" fill="#ffffff"/>
+          <path d="M91 110 Q100 119 109 110" fill="none" stroke="#e11d48" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M36 44 L26 64 L36 64 L30 82 L48 58 L37 58 Z" fill="#39ff14"/>
+        </svg>
+      `;
+    }
+
+    /***********************************************************
+     * 2. ESTADO GLOBAL Y RINCÓN DE MARTIN
+     ***********************************************************/
+    const SAVE_KEY = 'cortis_martin_edition_v1';
+    let state = {
+      points: 350,
+      cards: {},          // { cardId: count }
+      martinPhoto: null,  // DataURL si la usuaria sube foto de Martin
+      cardPhotos: {}      // { cardId: DataURL }
+    };
+
+    const MARTIN_QUOTES = [
+      "\"¡Hola COER! Hoy vamos a colorear fuera de las líneas juntos. ¡Tú puedes con todo!\"",
+      "\"Gracias por elegirme como tu bias. Siempre voy a dar mi 100% en el escenario por ti 💚\"",
+      "\"¿Ya jugaste la Sopa de Letras? ¡Busca mi nombre primero, jeje! 👑\"",
+      "\"No importa qué tan difícil sea el día, recuerda que eres parte de mi universo COER ✨\"",
+      "\"Cuando canto GreenGreen o GO!, siempre busco tu energía entre el público 🔥\""
+    ];
+    let currentQuoteIdx = 0;
+
+    function loadGame() {
+      try {
+        const raw = localStorage.getItem(SAVE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (typeof parsed.points === 'number') state.points = parsed.points;
+          if (parsed.cards && typeof parsed.cards === 'object') state.cards = parsed.cards;
+          if (typeof parsed.martinPhoto === 'string') state.martinPhoto = parsed.martinPhoto;
+          if (parsed.cardPhotos && typeof parsed.cardPhotos === 'object') state.cardPhotos = parsed.cardPhotos;
+        }
+      } catch (e) {}
+      refreshUI();
+      renderMartinSpotlight();
+    }
+
+    function saveGame() {
+      try {
+        localStorage.setItem(SAVE_KEY, JSON.stringify(state));
+      } catch (e) {}
+      refreshUI();
+    }
+
+    function updatePoints(delta) {
+      state.points = Math.max(0, state.points + delta);
+      saveGame();
+    }
+
+    function refreshUI() {
+      document.getElementById('pointsDisplay').textContent = state.points;
+      const unlocked = Object.keys(state.cards).length;
+      document.getElementById('badgeCount').textContent = `(${unlocked}/18)`;
+      const binderLabel = document.getElementById('binderCountLabel');
+      if (binderLabel) binderLabel.textContent = `${unlocked} / 18`;
+    }
+
+    function renderMartinSpotlight() {
+      const frame = document.getElementById('martinSpotlightFrame');
+      const resetBtn = document.getElementById('resetMartinPhotoBtn');
+      if (state.martinPhoto) {
+        frame.innerHTML = `<img src="${state.martinPhoto}" alt="Martin" class="w-full h-full object-cover" />`;
+        resetBtn.classList.remove('hidden');
+      } else {
+        frame.innerHTML = getMemberPortraitSVG('Martin', 1);
+        resetBtn.classList.add('hidden');
+      }
+    }
+
+    function nextMartinQuote() {
+      currentQuoteIdx = (currentQuoteIdx + 1) % MARTIN_QUOTES.length;
+      document.getElementById('martinDailyQuote').textContent = MARTIN_QUOTES[currentQuoteIdx];
+    }
+
+    function resizeImageToDataURL(file, callback) {
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          const maxSide = 420;
+          let w = img.width;
+          let h = img.height;
+          if (w > h && w > maxSide) {
+            h = Math.round(h * (maxSide / w));
+            w = maxSide;
+          } else if (h > maxSide) {
+            w = Math.round(w * (maxSide / h));
+            h = maxSide;
+          }
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          callback(canvas.toDataURL('image/jpeg', 0.82));
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleMartinCustomPhoto(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      resizeImageToDataURL(file, (dataUrl) => {
+        state.martinPhoto = dataUrl;
+        saveGame();
+        renderMartinSpotlight();
+      });
+    }
+
+    function resetMartinCustomPhoto() {
+      state.martinPhoto = null;
+      saveGame();
+      renderMartinSpotlight();
+    }
+
+    /***********************************************************
+     * 3. NAVEGACIÓN ENTRE PESTAÑAS
+     ***********************************************************/
+    function openTab(tabName) {
+      if (tabName !== 'reflex' && reflexActive) {
+        stopReflexGame(false);
+      }
+      ['wordsearch', 'reflex', 'trivia', 'gacha'].forEach(name => {
+        const view = document.getElementById(`view-${name}`);
+        const btn = document.getElementById(`btn-tab-${name}`);
+        if (name === tabName) {
+          view.classList.remove('hidden');
+          view.classList.add('flex');
+          btn.classList.add('active');
+        } else {
+          view.classList.add('hidden');
+          view.classList.remove('flex');
+          btn.classList.remove('active');
+        }
+      });
+      if (tabName === 'gacha') renderBinderCards();
+    }
+
+    /***********************************************************
+     * 4. PESTAÑA 1: SOPA DE LETRAS CORTIS (10x10 DUAL TOUCH)
+     ***********************************************************/
+    const WS_SIZE = 10;
+    const WS_POOL = ['MARTIN', 'JUHOON', 'JAMES', 'KEONHO', 'CORTIS', 'COER', 'GREEN', 'YOUNG', 'CROOKS', 'BIAS', 'RED', 'LEADER'];
+    const FOUND_COLORS = [
+      { bg: '#163b22', border: '#39ff14', text: '#39ff14' },
+      { bg: '#3b2d0b', border: '#fbbf24', text: '#fbbf24' },
+      { bg: '#3b1320', border: '#ff3b5c', text: '#ff3b5c' },
+      { bg: '#11303b', border: '#00e5ff', text: '#00e5ff' },
+      { bg: '#2f163b', border: '#e879f9', text: '#e879f9' },
+      { bg: '#182642', border: '#60a5fa', text: '#60a5fa' },
+      { bg: '#382210', border: '#fb923c', text: '#fb923c' },
+      { bg: '#1d3616', border: '#a3e635', text: '#a3e635' }
+    ];
+
+    let wsBoard = [];
+    let wsPlacedWords = []; // [{ word, cells: [{r, c}], found: false, colorIdx }]
+    let wsDragging = false;
+    let wsStartCell = null;
+    let wsCurrentLine = [];
+    let wsTapAnchor = null;
+
+    function initWordSearch() {
+      document.getElementById('wsWinBanner').classList.add('hidden');
+      document.getElementById('wsToast').textContent = '';
+      wsTapAnchor = null;
+      wsCurrentLine = [];
+
+      // Elegir 8 palabras aleatorias asegurando que MARTIN siempre esté incluida
+      const others = WS_POOL.filter(w => w !== 'MARTIN').sort(() => Math.random() - 0.5).slice(0, 7);
+      const chosenWords = ['MARTIN', ...others].sort((a, b) => b.length - a.length);
+
+      wsBoard = Array.from({ length: WS_SIZE }, () => Array(WS_SIZE).fill(''));
+      wsPlacedWords = [];
+
+      const dirs = [
+        [0, 1],   // horizontal
+        [1, 0],   // vertical
+        [1, 1],   // diagonal abajo-derecha
+        [-1, 1]   // diagonal arriba-derecha
+      ];
+
+      chosenWords.forEach((word, wIdx) => {
+        let placed = false;
+        for (let attempt = 0; attempt < 120 && !placed; attempt++) {
+          const [dr, dc] = dirs[Math.floor(Math.random() * dirs.length)];
+          const r0 = Math.floor(Math.random() * WS_SIZE);
+          const c0 = Math.floor(Math.random() * WS_SIZE);
+
+          const endR = r0 + dr * (word.length - 1);
+          const endC = c0 + dc * (word.length - 1);
+          if (endR < 0 || endR >= WS_SIZE || endC < 0 || endC >= WS_SIZE) continue;
+
+          let fits = true;
+          const coords = [];
+          for (let i = 0; i < word.length; i++) {
+            const rr = r0 + dr * i;
+            const cc = c0 + dc * i;
+            if (wsBoard[rr][cc] !== '' && wsBoard[rr][cc] !== word[i]) {
+              fits = false;
+              break;
+            }
+            coords.push({ r: rr, c: cc });
+          }
+
+          if (fits) {
+            coords.forEach((pt, idx) => {
+              wsBoard[pt.r][pt.c] = word[idx];
+            });
+            wsPlacedWords.push({
+              word,
+              cells: coords,
+              found: false,
+              colorIdx: wIdx % FOUND_COLORS.length
+            });
+            placed = true;
+          }
+        }
+      });
+
+      const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+      for (let r = 0; r < WS_SIZE; r++) {
+        for (let c = 0; c < WS_SIZE; c++) {
+          if (wsBoard[r][c] === '') {
+            wsBoard[r][c] = alphabet[Math.floor(Math.random() * alphabet.length)];
+          }
+        }
+      }
+
+      renderWordSearchGrid();
+      renderWordSearchChips();
+    }
+
+    function renderWordSearchGrid() {
+      const grid = document.getElementById('wsGrid');
+      grid.innerHTML = '';
+
+      for (let r = 0; r < WS_SIZE; r++) {
+        for (let c = 0; c < WS_SIZE; c++) {
+          const cell = document.createElement('div');
+          cell.id = `wscell-${r}-${c}`;
+          cell.dataset.r = r;
+          cell.dataset.c = c;
+          cell.className = 'ws-cell rounded-lg flex items-center justify-center text-sm sm:text-base cursor-pointer';
+          cell.textContent = wsBoard[r][c];
+          grid.appendChild(cell);
+        }
+      }
+
+      // Eventos táctiles y de ratón unificados
+      grid.onpointerdown = (e) => {
+        const target = e.target.closest('.ws-cell');
+        if (!target) return;
+        const r = parseInt(target.dataset.r, 10);
+        const c = parseInt(target.dataset.c, 10);
+
+        // Soporte toque-a-toque (primera letra -> última letra)
+        if (wsTapAnchor && (wsTapAnchor.r !== r || wsTapAnchor.c !== c)) {
+          const line = computeLineBetween(wsTapAnchor, { r, c });
+          if (line.length > 1) {
+            wsCurrentLine = line;
+            validateWordSelection();
+            wsTapAnchor = null;
+            clearSelectingHighlight();
+            return;
+          }
+        }
+
+        wsDragging = true;
+        wsStartCell = { r, c };
+        wsTapAnchor = { r, c };
+        wsCurrentLine = [{ r, c }];
+        paintSelectingHighlight();
+      };
+
+      grid.onpointermove = (e) => {
+        if (!wsDragging || !wsStartCell) return;
+        const el = document.elementFromPoint(e.clientX, e.clientY);
+        const target = el && el.closest('.ws-cell');
+        if (!target) return;
+        const r = parseInt(target.dataset.r, 10);
+        const c = parseInt(target.dataset.c, 10);
+        const line = computeLineBetween(wsStartCell, { r, c });
+        if (line.length > 0) {
+          wsCurrentLine = line;
+          paintSelectingHighlight();
+        }
+      };
+
+      window.onpointerup = () => {
+        if (!wsDragging) return;
+        wsDragging = false;
+        if (wsCurrentLine.length > 1) {
+          validateWordSelection();
+          wsTapAnchor = null;
+          clearSelectingHighlight();
+        }
+      };
+
+      repaintFoundWords();
+    }
+
+    function computeLineBetween(start, end) {
+      const dr = end.r - start.r;
+      const dc = end.c - start.c;
+      const steps = Math.max(Math.abs(dr), Math.abs(dc));
+      if (steps === 0) return [start];
+      if (dr !== 0 && dc !== 0 && Math.abs(dr) !== Math.abs(dc)) return [];
+
+      const stepR = dr === 0 ? 0 : dr / Math.abs(dr);
+      const stepC = dc === 0 ? 0 : dc / Math.abs(dc);
+      const line = [];
+      for (let i = 0; i <= steps; i++) {
+        line.push({ r: start.r + stepR * i, c: start.c + stepC * i });
+      }
+      return line;
+    }
+
+    function clearSelectingHighlight() {
+      document.querySelectorAll('.ws-cell.selecting').forEach(el => el.classList.remove('selecting'));
+    }
+
+    function paintSelectingHighlight() {
+      clearSelectingHighlight();
+      wsCurrentLine.forEach(pt => {
+        const el = document.getElementById(`wscell-${pt.r}-${pt.c}`);
+        if (el) el.classList.add('selecting');
+      });
+    }
+
+    function validateWordSelection() {
+      const selectedStr = wsCurrentLine.map(pt => wsBoard[pt.r][pt.c]).join('');
+      const reversedStr = selectedStr.split('').reverse().join('');
+
+      const match = wsPlacedWords.find(item => !item.found && (item.word === selectedStr || item.word === reversedStr));
+      if (match) {
+        match.found = true;
+        updatePoints(20);
+        showWsToast(`✨ ¡Encontraste ${match.word}! (+20 💚)`);
+        repaintFoundWords();
+        renderWordSearchChips();
+
+        const foundCount = wsPlacedWords.filter(w => w.found).length;
+        if (foundCount === wsPlacedWords.length) {
+          updatePoints(100);
+          document.getElementById('wsWinBanner').classList.remove('hidden');
+        }
+      }
+    }
+
+    function repaintFoundWords() {
+      wsPlacedWords.forEach(item => {
+        if (!item.found) return;
+        const theme = FOUND_COLORS[item.colorIdx];
+        item.cells.forEach(pt => {
+          const el = document.getElementById(`wscell-${pt.r}-${pt.c}`);
+          if (el) {
+            el.style.backgroundColor = theme.bg;
+            el.style.borderColor = theme.border;
+            el.style.color = theme.text;
+          }
+        });
+      });
+      const foundCount = wsPlacedWords.filter(w => w.found).length;
+      document.getElementById('wsProgressText').textContent = `${foundCount} / ${wsPlacedWords.length}`;
+    }
+
+    function renderWordSearchChips() {
+      const container = document.getElementById('wsWordChips');
+      container.innerHTML = wsPlacedWords.map(item => {
+        if (item.found) {
+          const theme = FOUND_COLORS[item.colorIdx];
+          return `<span class="px-2.5 py-1 rounded-xl text-xs font-extrabold line-through opacity-80" style="background:${theme.bg}; color:${theme.text}; border:1px solid ${theme.border}">${item.word}</span>`;
+        }
+        const isMartin = item.word === 'MARTIN';
+        return `<span class="px-2.5 py-1 rounded-xl text-xs font-bold ${isMartin ? 'bg-[#2b220a] text-[#fbbf24] border border-[#fbbf24]/50' : 'bg-[#17261d] text-slate-200 border border-[#253b2e]'}">${item.word}</span>`;
+      }).join('');
+    }
+
+    function showWsToast(msg) {
+      const el = document.getElementById('wsToast');
+      el.textContent = msg;
+      setTimeout(() => {
+        if (el.textContent === msg) el.textContent = '';
+      }, 2600);
+    }
+
+    function useWordSearchHint() {
+      const unfound = wsPlacedWords.find(w => !w.found);
+      if (!unfound) return;
+      if (state.points < 15) {
+        showWsToast('Necesitas 15 💚 para una pista');
+        return;
+      }
+      updatePoints(-15);
+      const firstPt = unfound.cells[0];
+      const cellEl = document.getElementById(`wscell-${firstPt.r}-${firstPt.c}`);
+      if (cellEl) {
+        cellEl.classList.add('hint-pulse');
+        showWsToast(`💡 Pista: Empieza en "${unfound.word[0]}"`);
+        setTimeout(() => cellEl.classList.remove('hint-pulse'), 2500);
+      }
+    }
+
+    /***********************************************************
+     * 5. PESTAÑA 2: COLOR TAP REFLEX
+     ***********************************************************/
+    let reflexActive = false;
+    let reflexScore = 0;
+    let reflexCombo = 0;
+    let reflexSeconds = 30;
+    let reflexSpawnInterval = null;
+    let reflexClockInterval = null;
+    let activeCellIndex = -1;
+    let activeMemberTarget = 'Martin';
+
+    const REFLEX_TARGETS = [
+      { member: 'Martin', emoji: '👑', style: 'reflex-martin', textClass: 'text-[#fbbf24]' },
+      { member: 'Juhoon', emoji: '👻', style: 'reflex-green', textClass: 'text-[#39ff14]' },
+      { member: 'James', emoji: '⚡', style: 'reflex-coral', textClass: 'text-[#ff3b5c]' },
+      { member: 'Seonghyeon', emoji: '✨', style: 'reflex-green', textClass: 'text-[#39ff14]' },
+      { member: 'Keonho', emoji: '🔥', style: 'reflex-coral', textClass: 'text-[#ff3b5c]' }
+    ];
+
+    function clearReflexBoard() {
+      for (let i = 0; i < 9; i++) {
+        const cell = document.getElementById(`rcell-${i}`);
+        cell.className = 'reflex-cell rounded-2xl flex flex-col items-center justify-center p-1';
+        cell.innerHTML = '';
+      }
+      activeCellIndex = -1;
+    }
+
+    function spawnReflexTarget() {
+      if (!reflexActive) return;
+      clearReflexBoard();
+
+      const nextIdx = Math.floor(Math.random() * 9);
+      activeCellIndex = nextIdx;
+      const chosen = REFLEX_TARGETS[Math.floor(Math.random() * REFLEX_TARGETS.length)];
+      activeMemberTarget = chosen.member;
+
+      const cell = document.getElementById(`rcell-${nextIdx}`);
+      cell.classList.add(chosen.style);
+      cell.innerHTML = `
+        <span class="text-2xl sm:text-3xl">${chosen.emoji}</span>
+        <span class="text-[10px] sm:text-xs font-extrabold ${chosen.textClass} mt-0.5">${chosen.member}</span>
+      `;
+    }
+
+    function startReflexGame() {
+      stopReflexGame(false);
+      reflexActive = true;
+      reflexScore = 0;
+      reflexCombo = 0;
+      reflexSeconds = 30;
+
+      document.getElementById('reflexScore').textContent = '0';
+      document.getElementById('reflexCombo').textContent = '0x';
+      document.getElementById('reflexTimer').textContent = '30s';
+      document.getElementById('reflexResultBanner').classList.add('hidden');
+      document.getElementById('reflexStartBtn').textContent = '¡Toca rápido! ⚡';
+      document.getElementById('reflexFeedbackChip').textContent = '¡En vivo!';
+
+      spawnReflexTarget();
+      reflexSpawnInterval = setInterval(() => {
+        if (reflexActive) spawnReflexTarget();
+      }, 780);
+
+      reflexClockInterval = setInterval(() => {
+        if (!reflexActive) return;
+        reflexSeconds--;
+        document.getElementById('reflexTimer').textContent = `${reflexSeconds}s`;
+        if (reflexSeconds <= 0) stopReflexGame(true);
+      }, 1000);
+    }
+
+    function stopReflexGame(awardPoints) {
+      reflexActive = false;
+      clearInterval(reflexSpawnInterval);
+      clearInterval(reflexClockInterval);
+      clearReflexBoard();
+
+      document.getElementById('reflexStartBtn').textContent = '¡Jugar de Nuevo (30s)! ⚡';
+      document.getElementById('reflexFeedbackChip').textContent = 'Terminado';
+
+      if (awardPoints) {
+        const coerEarned = Math.max(20, Math.round(reflexScore / 8));
+        updatePoints(coerEarned);
+        const banner = document.getElementById('reflexResultBanner');
+        banner.textContent = `🎉 ¡Ronda terminada! Ganaste +${coerEarned} Puntos COER 💚`;
+        banner.classList.remove('hidden');
+      }
+    }
+
+    function tapReflexCell(index) {
+      if (!reflexActive) return;
+      if (index === activeCellIndex) {
+        const isMartin = activeMemberTarget === 'Martin';
+        reflexCombo += isMartin ? 2 : 1;
+        const pts = (isMartin ? 25 : 10) + Math.min(25, reflexCombo * 2);
+        reflexScore += pts;
+
+        document.getElementById('reflexScore').textContent = reflexScore;
+        document.getElementById('reflexCombo').textContent = `${reflexCombo}x`;
+        document.getElementById('reflexFeedbackChip').textContent = isMartin ? `👑 Martin x2 (+${pts})` : `+${pts} pts!`;
+
+        clearInterval(reflexSpawnInterval);
+        spawnReflexTarget();
+        reflexSpawnInterval = setInterval(() => {
+          if (reflexActive) spawnReflexTarget();
+        }, 780);
+      } else {
+        reflexCombo = 0;
+        document.getElementById('reflexCombo').textContent = '0x';
+        document.getElementById('reflexFeedbackChip').textContent = '¡Fallaste!';
+      }
+    }
+
+    /***********************************************************
+     * 6. PESTAÑA 3: TRIVIA COER (12 PREGUNTAS)
+     ***********************************************************/
+    const QUESTIONS = [
+      { tag: "BIAS LÍDER", q: "¿Quién es el líder de CORTIS?", opts: ["Martin", "Juhoon", "James", "Keonho"], ok: 0, info: "¡Martin es el carismático líder de CORTIS!" },
+      { tag: "FANDOM", q: "¿Cuál es el nombre oficial del fandom de CORTIS?", opts: ["COER", "CORTEX", "LINES", "GREENZ"], ok: 0, info: "¡COER! El corazón que late junto a CORTIS." },
+      { tag: "MAKNAE", q: "¿Quién es el integrante más joven (maknae) del grupo?", opts: ["Keonho", "Juhoon", "Seonghyeon", "Martin"], ok: 0, info: "¡Keonho es el maknae lleno de energía de CORTIS!" },
+      { tag: "CONCEPTO", q: "¿De qué frase nace el nombre 'CORTIS'?", opts: ["Color Outside the Lines", "Core of Rhythm & Sound", "Crown of the Stage", "Create Our Real Time"], ok: 0, info: "CORTIS proviene de 'Color Outside the Lines'." },
+      { tag: "CANCIONES", q: "¿Cuál de estas canciones es uno de los éxitos más explosivos de CORTIS?", opts: ["GO!", "Hype Boy", "Fever", "God's Menu"], ok: 0, info: "¡GO! es pura adrenalina al estilo CORTIS." },
+      { tag: "ERA GREENGREEN", q: "¿Qué color identifica la era 'GreenGreen' de CORTIS?", opts: ["Verde Neón", "Rosa Pastel", "Naranja", "Gris"], ok: 0, info: "¡El verde neón vibrante es el sello de GreenGreen!" },
+      { tag: "DISCOGRAFÍA", q: "Completa el título de este tema de CORTIS: 'Young ______'", opts: ["Crooks", "Kings", "Stars", "Rebels"], ok: 0, info: "¡Young Crooks! Un tema icónico de su repertorio." },
+      { tag: "CANCIONES", q: "¿Qué canción de CORTIS repite un color en su título?", opts: ["RedRed", "BlueBlue", "PinkPink", "GoldGold"], ok: 0, info: "¡RedRed! Puro fuego sobre el escenario." },
+      { tag: "INTEGRANTES", q: "¿Cuántos miembros conforman CORTIS?", opts: ["5 miembros", "4 miembros", "6 miembros", "7 miembros"], ok: 0, info: "Son 5: Martin, Juhoon, James, Seonghyeon y Keonho." },
+      { tag: "AGENCIA", q: "¿Bajo qué sello debutó CORTIS en agosto de 2025?", opts: ["BIGHIT MUSIC", "JYP Entertainment", "YG Entertainment", "SM Entertainment"], ok: 0, info: "¡Debutaron bajo BIGHIT MUSIC!" },
+      { tag: "EQUIPO", q: "¿Cuál de estos nombres NO es un miembro de CORTIS?", opts: ["Sunghoon", "Juhoon", "Seonghyeon", "James"], ok: 0, info: "Los miembros de CORTIS son Martin, Juhoon, James, Seonghyeon y Keonho." },
+      { tag: "FILOSOFÍA", q: "¿Qué significa 'Color Outside the Lines' para CORTIS y COER?", opts: ["Romper moldes y crear sin límites", "Pintar solo dentro del borde", "Seguir reglas estrictas", "Cantar solo baladas"], ok: 0, info: "¡Significa atreverse a ser auténticos y crear sin límites!" }
+    ];
+
+    let qList = [], qIdx = 0, qStreak = 0, qCorrect = 0, qSessionPts = 0, qLocked = false;
+
+    function startTriviaGame() {
+      qList = [...QUESTIONS].sort(() => Math.random() - 0.5);
+      qIdx = 0; qStreak = 0; qCorrect = 0; qSessionPts = 0;
+      document.getElementById('triviaIntro').classList.add('hidden');
+      document.getElementById('triviaEnd').classList.add('hidden');
+      document.getElementById('triviaPlay').classList.remove('hidden');
+      document.getElementById('triviaPlay').classList.add('flex');
+      showTriviaQuestion();
+    }
+
+    function showTriviaQuestion() {
+      qLocked = false;
+      const item = qList[qIdx];
+      document.getElementById('triviaStepLabel').textContent = `Pregunta ${qIdx + 1} / ${qList.length}`;
+      document.getElementById('triviaStreakLabel').textContent = `🔥 Racha: ${qStreak}`;
+      document.getElementById('triviaEarnedLabel').textContent = `+${qSessionPts} 💚`;
+      document.getElementById('triviaTopicTag').textContent = item.tag;
+      document.getElementById('triviaQTitle').textContent = item.q;
+      document.getElementById('triviaNextArea').classList.add('hidden');
+
+      const optionsShuffled = item.opts.map((txt, i) => ({ txt, isOk: i === item.ok })).sort(() => Math.random() - 0.5);
+      const box = document.getElementById('triviaAnswersBox');
+      box.innerHTML = '';
+
+      optionsShuffled.forEach((opt, idx) => {
+        const letters = ['A', 'B', 'C', 'D'];
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'tap-btn trivia-choice w-full text-left p-3.5 rounded-2xl bg-[#16241b] border border-[#243b2d] text-white font-semibold text-sm flex items-center gap-3';
+        btn.innerHTML = `
+          <span class="w-7 h-7 rounded-lg bg-[#203628] text-[#39ff14] font-display font-extrabold text-xs flex items-center justify-center shrink-0">${letters[idx]}</span>
+          <span>${opt.txt}</span>
+        `;
+        btn.onclick = () => pickTriviaAnswer(btn, opt.isOk, optionsShuffled);
+        box.appendChild(btn);
+      });
+    }
+
+    function pickTriviaAnswer(btnClicked, isOk, optionsShuffled) {
+      if (qLocked) return;
+      qLocked = true;
+      const item = qList[qIdx];
+      document.querySelectorAll('.trivia-choice').forEach((b, i) => {
+        b.disabled = true;
+        if (optionsShuffled[i].isOk) {
+          b.style.backgroundColor = '#163b22';
+          b.style.borderColor = '#39ff14';
+        }
+      });
+
+      const nextArea = document.getElementById('triviaNextArea');
+      const explain = document.getElementById('triviaExplainText');
+      nextArea.classList.remove('hidden');
+
+      if (isOk) {
+        qStreak++; qCorrect++;
+        const bonus = qStreak >= 3 ? 35 : 25;
+        qSessionPts += bonus;
+        updatePoints(bonus);
+        document.getElementById('triviaStreakLabel').textContent = `🔥 Racha: ${qStreak}`;
+        document.getElementById('triviaEarnedLabel').textContent = `+${qSessionPts} 💚`;
+        nextArea.className = 'mt-4 p-4 rounded-2xl border border-[#39ff14] bg-[#142e1c]';
+        explain.innerHTML = `<strong class="text-[#39ff14]">¡Correcto! (+${bonus} 💚)</strong> ${item.info}`;
+      } else {
+        qStreak = 0;
+        btnClicked.style.backgroundColor = '#3b1320';
+        btnClicked.style.borderColor = '#ff3b5c';
+        document.getElementById('triviaStreakLabel').textContent = `🔥 Racha: 0`;
+        nextArea.className = 'mt-4 p-4 rounded-2xl border border-[#ff3b5c] bg-[#2e121b]';
+        explain.innerHTML = `<strong class="text-[#ff3b5c]">¡Ups!</strong> ${item.info}`;
+      }
+    }
+
+    function goNextQuestion() {
+      qIdx++;
+      if (qIdx < qList.length) showTriviaQuestion();
+      else {
+        document.getElementById('triviaPlay').classList.add('hidden');
+        document.getElementById('triviaPlay').classList.remove('flex');
+        document.getElementById('triviaEnd').classList.remove('hidden');
+        document.getElementById('triviaEndCorrect').textContent = `${qCorrect}/${qList.length}`;
+        document.getElementById('triviaEndPoints').textContent = `+${qSessionPts} 💚`;
+        document.getElementById('triviaEndSummary').textContent =
+          qCorrect >= 9 ? '¡Nivel Leyenda COER! Martin estaría súper orgulloso.' : '¡Genial! Sigue jugando para ganar más puntos.';
+      }
+    }
+
+    /***********************************************************
+     * 7. PESTAÑA 4: ÁLBUM ILUSTRADO (18 CARTAS) Y VISOR POLAROID
+     ***********************************************************/
+    const ALL_CARDS = [
+      // 6 cartas especiales de Martin (Bias Spotlight)
+      { id: 'martin_1', member: 'Martin', variant: 1, rarity: 'COMMON', edition: 'Color Outside The Lines', msg: '¡Hola COER! Gracias por apoyarme desde el primer día. — Martin 💚' },
+      { id: 'martin_2', member: 'Martin', variant: 2, rarity: 'COMMON', edition: 'GreenGreen Self-Cam', msg: 'Hoy pensé en COER mientras ensayábamos. ¡Toma mucha agua! — Martin' },
+      { id: 'martin_3', member: 'Martin', variant: 3, rarity: 'RARE', edition: 'RedRed Stage Fire', msg: 'Cuando escucho tus gritos en el escenario siento que puedo volar. — Martin 🔥' },
+      { id: 'martin_4', member: 'Martin', variant: 1, rarity: 'RARE', edition: 'Young Crooks Concept', msg: 'Rompamos todas las reglas juntos, mi COER favorito/a. — Martin' },
+      { id: 'martin_5', member: 'Martin', variant: 2, rarity: 'SSR', edition: '👑 Golden Leader SSR', msg: 'Eres mi motivación #1. Prometo siempre hacerte sentir orgulloso/a de tu bias. — Martin ★' },
+      { id: 'martin_6', member: 'Martin', variant: 3, rarity: 'SSR', edition: '💚 Neon Heart Hologram SSR', msg: '¡Felicidades por encontrar mi carta secreta! Te mando un abrazo gigante, COER. — Martin' },
+
+      // 3 cartas de Juhoon
+      { id: 'juhoon_1', member: 'Juhoon', variant: 1, rarity: 'COMMON', edition: 'Ghost & Polaroid Ver.', msg: '¡Buu! 👻 Soy Juhoon, gracias por coleccionar mi photocard. — Juhoon' },
+      { id: 'juhoon_2', member: 'Juhoon', variant: 1, rarity: 'RARE', edition: 'GreenGreen Pastel Stage', msg: 'Tu sonrisa ilumina todo nuestro universo COER. — Juhoon 💕' },
+      { id: 'juhoon_3', member: 'Juhoon', variant: 1, rarity: 'SSR', edition: '👻 Spooky Cute SSR', msg: '¡Esta carta trae buena suerte para todo tu día! — Juhoon ✨' },
+
+      // 3 cartas de James
+      { id: 'james_1', member: 'James', variant: 1, rarity: 'COMMON', edition: 'Streetwear Visor Ver.', msg: '¡Mantente siempre fiel a tu estilo, COER! — James ⚡' },
+      { id: 'james_2', member: 'James', variant: 1, rarity: 'RARE', edition: 'GO! Dance Break', msg: '¡Vamos a bailar sin parar al ritmo de CORTIS! — James' },
+      { id: 'james_3', member: 'James', variant: 1, rarity: 'SSR', edition: '⚡ Electric Coral SSR', msg: 'La energía de COER es imparable. ¡Gracias por estar aquí! — James' },
+
+      // 3 cartas de Seonghyeon
+      { id: 'seonghyeon_1', member: 'Seonghyeon', variant: 1, rarity: 'COMMON', edition: 'Silver Starlight Ver.', msg: 'Brillas más que todas las estrellas del escenario, COER. — Seonghyeon' },
+      { id: 'seonghyeon_2', member: 'Seonghyeon', variant: 1, rarity: 'RARE', edition: 'Color Outside The Lines', msg: 'Cada canción que cantamos lleva un pedacito de nuestro corazón. — Seonghyeon' },
+      { id: 'seonghyeon_3', member: 'Seonghyeon', variant: 1, rarity: 'SSR', edition: '✨ Midnight Aura SSR', msg: 'Nunca olvides lo especial que eres para CORTIS. — Seonghyeon' },
+
+      // 3 cartas de Keonho
+      { id: 'keonho_1', member: 'Keonho', variant: 1, rarity: 'COMMON', edition: 'Maknae Energy Ver.', msg: '¡Holaaa COER! ¿Ya comiste hoy? ¡Te mando mucha energía! — Keonho 🌟' },
+      { id: 'keonho_2', member: 'Keonho', variant: 1, rarity: 'RARE', edition: 'Young Crooks Remix', msg: '¡Siempre voy a ser el maknae más genial para COER! — Keonho' },
+      { id: 'keonho_3', member: 'Keonho', variant: 1, rarity: 'SSR', edition: '🌟 Neon Lightning SSR', msg: '¡Wooo! ¡Conseguiste mi carta ultra rara, eres increíble COER! — Keonho' }
+    ];
+
+    let activeMemberFilter = 'ALL';
+    let inspectingCardId = null;
+    let inspectingFlipped = false;
+
+    function showGachaAlert(text) {
+      const box = document.getElementById('gachaAlert');
+      box.textContent = text;
+      box.classList.remove('hidden');
+      setTimeout(() => box.classList.add('hidden'), 3200);
+    }
+
+    function buyPhotocardPack(type) {
+      const price = type === 'martin' ? 180 : 100;
+      if (state.points < price) {
+        showGachaAlert(`Necesitas ${price} Puntos COER. ¡Juega la Sopa de Letras o Trivia para ganar más!`);
+        return;
+      }
+
+      updatePoints(-price);
+      const pool = type === 'martin'
+        ? ALL_CARDS.filter(c => c.member === 'Martin')
+        : ALL_CARDS;
+
+      const r = Math.random();
+      const targetRarity = r < 0.22 ? 'SSR' : r < 0.58 ? 'RARE' : 'COMMON';
+      const candidates = pool.filter(c => c.rarity === targetRarity);
+      const finalPool = candidates.length > 0 ? candidates : pool;
+      const chosen = finalPool[Math.floor(Math.random() * finalPool.length)];
+
+      state.cards[chosen.id] = (state.cards[chosen.id] || 0) + 1;
+      saveGame();
+      renderBinderCards();
+
+      const pullBox = document.getElementById('newPullBox');
+      const slot = document.getElementById('newPullCardSlot');
+      slot.innerHTML = buildCardThumbnailHTML(chosen, state.cards[chosen.id]);
+      pullBox.classList.remove('hidden');
+    }
+
+    function closeNewPullBox() {
+      document.getElementById('newPullBox').classList.add('hidden');
+    }
+
+    function buildCardThumbnailHTML(card, qty) {
+      const tierClass = card.rarity === 'SSR' ? 'pc-ssr' : card.rarity === 'RARE' ? 'pc-rare' : 'pc-common';
+      const badgeClass = card.rarity === 'SSR'
+        ? 'bg-[#fbbf24] text-black'
+        : card.rarity === 'RARE'
+        ? 'bg-[#ff3b5c] text-white'
+        : 'bg-[#1f3628] text-[#39ff14]';
+
+      const customImg = state.cardPhotos[card.id];
+      const visualContent = customImg
+        ? `<img src="${customImg}" alt="${card.member}" class="w-full h-full object-cover" />`
+        : getMemberPortraitSVG(card.member, card.variant);
+
+      return `
+        <div onclick="openPolaroidModal('${card.id}')" class="tap-btn ${tierClass} rounded-2xl p-2.5 flex flex-col justify-between cursor-pointer">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-[9px] font-extrabold px-2 py-0.5 rounded-md ${badgeClass}">
+              ${card.rarity === 'SSR' ? '★ SSR' : card.rarity === 'RARE' ? '◆ RARE' : 'COMMON'}
+            </span>
+            <span class="text-[10px] font-bold text-slate-300">x${qty}</span>
+          </div>
+
+          <div class="w-full aspect-square rounded-xl overflow-hidden border border-white/10 bg-[#0b120e]">
+            ${visualContent}
+          </div>
+
+          <div class="mt-2 text-left">
+            <div class="font-display font-extrabold text-xs sm:text-sm text-white flex items-center justify-between">
+              <span>${card.member.toUpperCase()}</span>
+              <span class="text-[10px] text-[#39ff14]">Ver ↗</span>
+            </div>
+            <div class="text-[10px] text-slate-300 truncate">${card.edition}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function setMemberFilter(member) {
+      activeMemberFilter = member;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        const label = btn.textContent;
+        const isMatch = (member === 'ALL' && label === 'Todos') || label.includes(member);
+        btn.className = isMatch
+          ? 'tap-btn filter-btn px-2.5 py-1 rounded-xl text-xs font-bold bg-[#39ff14] text-black'
+          : 'tap-btn filter-btn px-2.5 py-1 rounded-xl text-xs font-bold bg-[#17261d] text-slate-300';
+      });
+      renderBinderCards();
+    }
+
+    function renderBinderCards() {
+      const grid = document.getElementById('binderGrid');
+      const list = activeMemberFilter === 'ALL'
+        ? ALL_CARDS
+        : ALL_CARDS.filter(c => c.member === activeMemberFilter);
+
+      grid.innerHTML = list.map(card => {
+        const qty = state.cards[card.id] || 0;
+        if (qty > 0) return buildCardThumbnailHTML(card, qty);
+        return `
+          <div class="rounded-2xl bg-[#0d1510] border border-dashed border-[#22362a] p-3 flex flex-col items-center justify-center text-center min-h-[210px]">
+            <span class="text-2xl mb-1.5 opacity-50">${card.member === 'Martin' ? '👑' : '🔒'}</span>
+            <div class="font-display font-bold text-xs text-slate-400">${card.member}</div>
+            <div class="text-[10px] text-slate-500 mt-0.5">${card.edition}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /***********************************************************
+     * 8. VISOR POLAROID INTERACTIVO (FRENTE / REVERSO / GALERÍA)
+     ***********************************************************/
+    function openPolaroidModal(cardId) {
+      inspectingCardId = cardId;
+      inspectingFlipped = false;
+      const card = ALL_CARDS.find(c => c.id === cardId);
+      if (!card) return;
+
+      const badge = document.getElementById('modalRarityBadge');
+      badge.textContent = `${card.rarity} • ${card.member.toUpperCase()}`;
+      badge.className = card.rarity === 'SSR'
+        ? 'text-xs font-extrabold px-2.5 py-1 rounded-lg bg-[#fbbf24] text-black'
+        : card.rarity === 'RARE'
+        ? 'text-xs font-extrabold px-2.5 py-1 rounded-lg bg-[#ff3b5c] text-white'
+        : 'text-xs font-extrabold px-2.5 py-1 rounded-lg bg-[#39ff14] text-black';
+
+      renderPolaroidModalContent();
+      document.getElementById('polaroidModal').classList.remove('hidden');
+    }
+
+    function closePolaroidModal() {
+      document.getElementById('polaroidModal').classList.add('hidden');
+      inspectingCardId = null;
+    }
+
+    function flipPolaroidModal() {
+      inspectingFlipped = !inspectingFlipped;
+      renderPolaroidModalContent();
+    }
+
+    function renderPolaroidModalContent() {
+      const card = ALL_CARDS.find(c => c.id === inspectingCardId);
+      if (!card) return;
+      const body = document.getElementById('polaroidBody');
+
+      if (inspectingFlipped) {
+        body.innerHTML = `
+          <div class="bg-[#fdfcf7] text-[#111814] rounded-2xl p-5 shadow-xl min-h-[310px] flex flex-col justify-between text-center border-4 border-[#fbbf24]">
+            <div class="text-xs font-extrabold uppercase tracking-widest text-[#16a34a]">
+              CORTIS • UNIVERSO COER
+            </div>
+            <p class="font-hand text-2xl sm:text-3xl font-bold text-[#0f1712] leading-snug my-auto">
+              "${card.msg}"
+            </p>
+            <div>
+              <div class="font-hand text-xl font-bold text-[#e11d48]">Con cariño, ${card.member} ♥</div>
+              <div class="text-[10px] text-slate-500 mt-1">Toca la carta para volver al frente</div>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const customImg = state.cardPhotos[card.id];
+      const visualContent = customImg
+        ? `<img src="${customImg}" alt="${card.member}" class="w-full h-full object-cover" />`
+        : getMemberPortraitSVG(card.member, card.variant);
+
+      body.innerHTML = `
+        <div class="bg-white text-black rounded-2xl p-3 pb-4 shadow-xl">
+          <div class="w-full aspect-square rounded-xl overflow-hidden bg-[#0b120e] border border-slate-200">
+            ${visualContent}
+          </div>
+          <div class="mt-2.5 flex items-center justify-between px-1">
+            <div>
+              <div class="font-display font-extrabold text-base text-[#0b120e]">${card.member.toUpperCase()}</div>
+              <div class="text-[11px] text-slate-600 font-semibold">${card.edition}</div>
+            </div>
+            <div class="font-hand text-xl font-bold text-[#16a34a]">COER 💚</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function handleCardCustomPhoto(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file || !inspectingCardId) return;
+      resizeImageToDataURL(file, (dataUrl) => {
+        state.cardPhotos[inspectingCardId] = dataUrl;
+        saveGame();
+        renderPolaroidModalContent();
+        renderBinderCards();
+      });
+    }
+
+    // Inicialización al cargar
+    loadGame();
+    initWordSearch();
+    renderBinderCards();
+  </script>
+</body>
+</html>
+```
