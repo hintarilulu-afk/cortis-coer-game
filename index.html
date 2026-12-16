@@ -683,8 +683,48 @@
     /***********************************************************
      * 2. ESTADO GLOBAL Y RINCÓN DE MARTIN
      ***********************************************************/
-    const SAVE_KEY = 'cortis_martin_edition_v1';
-    let state = {
+    
+    const SAVE_KEY = 'cortis_coer_game_v2';
+
+const MEMBERS = {
+  James: {
+    name: 'James',
+    badgeTitle: 'Rincón de James',
+    role: 'COER Energy • CORTIS',
+    quote: '¡Hola COER! Hoy es un gran día para darlo todo y disfrutar cada momento.',
+    polaroidCaption: 'My Bias James ★'
+  },
+  Juhoon: {
+    name: 'Juhoon',
+    badgeTitle: 'Rincón de Juhoon',
+    role: 'COER Vibe • CORTIS',
+    quote: '¡Hola COER! Respira hondo, sonríe un poquito y sigue adelante.',
+    polaroidCaption: 'My Bias Juhoon ★'
+  },
+  Martin: {
+    name: 'Martin',
+    badgeTitle: 'Rincón de Martin',
+    role: 'Líder • CORTIS',
+    quote: '¡Hola COER! Hoy vamos a colorear fuera de las líneas juntos. ¡Tú puedes con todo!',
+    polaroidCaption: 'My Bias Martin ★'
+  },
+  Seonghyeon: {
+    name: 'Seonghyeon',
+    badgeTitle: 'Rincón de Seonghyeon',
+    role: 'COER Spark • CORTIS',
+    quote: '¡Hola COER! Que hoy te pasen cosas buenas y tranquilas.',
+    polaroidCaption: 'My Bias Seonghyeon ★'
+  },
+  Keonho: {
+    name: 'Keonho',
+    badgeTitle: 'Rincón de Keonho',
+    role: 'COER Shine • CORTIS',
+    quote: '¡Hola COER! ¡A romperla hoy con toda la actitud!',
+    polaroidCaption: 'My Bias Keonho ★'
+  }
+};
+
+let state = {
   points: 350,
   cards: {},
   memberPhotos: {},
@@ -692,92 +732,81 @@
   cardPhotos: {}
 };
 
-    const MEMBER_QUOTES = {
-  James: [
-    '"¡Hola COER! Hoy es un gran día para darlo todo y disfrutar cada momento."',
-    '"Sigue brillando a tu propio ritmo; tu energía suma un montón."',
-    '"Un paso a la vez también es avanzar. ¡Ánimo, COER!"'
-  ],
-  Juhoon: [
-    '"¡Hola COER! Respira hondo, sonríe un poquito y sigue adelante."',
-    '"Tu esfuerzo diario se nota, aunque a veces parezca pequeño."',
-    '"Hoy también hay algo bonito por descubrir. ¡Vamos con todo!"'
-  ],
-  Martin: [
-    '"¡Hola COER! Hoy vamos a colorear fuera de las líneas juntos. ¡Tú puedes con todo!"',
-    '"Gracias por elegirme como tu bias. Siempre voy a dar mi 100% en el escenario por ti 💚"',
-    '"¿Ya jugaste la Sopa de Letras? ¡Busca mi nombre primero, jeje! 👀"',
-    '"No importa qué tan difícil sea el día, recuerda que eres parte de mi universo COER ✨"',
-    '"Cuando canto GreenGreen o GO!, siempre busco tu energía entre el público 🔥"'
-  ],
-  Seonghyeon: [
-    '"¡Hola COER! Que hoy te pasen cosas buenas y tranquilas."',
-    '"No te exijas de más; descansa cuando lo necesites y sigue con calma."',
-    '"¡Tú puedes lograr lo que te propongas! Seguimos aquí contigo."'
-  ],
-  Keonho: [
-    '"¡Hola COER! ¡A romperla hoy con toda la actitud!"',
-    '"Cada reto superado te hace más fuerte. ¡No te rindas!"',
-    '"Gracias por estar aquí y apoyar siempre. ¡Vamos, COER!"'
-  ]
-};
+function loadGame() {
+  try {
+    const raw = localStorage.getItem(SAVE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (typeof parsed.points === 'number') state.points = parsed.points;
+      if (parsed.cards) state.cards = parsed.cards;
+      if (parsed.memberPhotos) state.memberPhotos = parsed.memberPhotos;
+      if (parsed.selectedMember && MEMBERS[parsed.selectedMember]) {
+        state.selectedMember = parsed.selectedMember;
+      }
+    }
+  } catch (e) {}
+  refreshUI();
+  renderMemberProfile();
+}
 
-const MEMBER_ROLES = {
-  James: 'COER Energy • CORTIS',
-  Juhoon: 'COER Vibe • CORTIS',
-  Martin: 'Líder • CORTIS',
-  Seonghyeon: 'COER Spark • CORTIS',
-  Keonho: 'COER Shine • CORTIS'
-};
+function saveGame() {
+  try {
+    localStorage.setItem(SAVE_KEY, JSON.stringify(state));
+  } catch (e) {}
+  refreshUI();
+}
+
+function updatePoints(delta) {
+  state.points = Math.max(0, state.points + delta);
+  saveGame();
+}
+
+function refreshUI() {
+  const pointsEl = document.getElementById('pointsDisplay');
+  const badgeCountEl = document.getElementById('badgeCount');
+  const binderLabel = document.getElementById('binderCountLabel');
+  const unlocked = Object.keys(state.cards).length;
+  if (pointsEl) pointsEl.textContent = state.points;
+  if (badgeCountEl) badgeCountEl.textContent = `(${unlocked}/18)`;
+  if (binderLabel) binderLabel.textContent = `${unlocked} / 18`;
+}
 
 function selectMember(name) {
-  if (!MEMBER_QUOTES[name]) return;
+  if (!MEMBERS[name]) return;
   state.selectedMember = name;
-  currentQuoteIdx = 0;
   saveGame();
-  renderMartinSpotlight();
+  renderMemberProfile();
 }
 
-function nextMartinQuote() {
-  const member = state.selectedMember || 'Martin';
-  const list = MEMBER_QUOTES[member] || MEMBER_QUOTES.Martin;
-  currentQuoteIdx = (currentQuoteIdx + 1) % list.length;
-  renderMartinSpotlight();
-}
-
-function handleMartinCustomPhoto(event) {
+function handleMemberCustomPhoto(event) {
   const file = event.target.files && event.target.files[0];
   if (!file) return;
-  const member = state.selectedMember || 'Martin';
+  const member = state.selectedMember;
   const reader = new FileReader();
-  reader.onload = function (e) {
-    if (!state.memberPhotos || typeof state.memberPhotos !== 'object') {
-      state.memberPhotos = {};
-    }
+  reader.onload = function(e) {
+    if (!state.memberPhotos) state.memberPhotos = {};
     state.memberPhotos[member] = e.target.result;
     saveGame();
-    renderMartinSpotlight();
+    renderMemberProfile();
   };
   reader.readAsDataURL(file);
   event.target.value = '';
 }
 
-function resetMartinPhoto() {
-  const member = state.selectedMember || 'Martin';
+function resetMemberPhoto() {
+  const member = state.selectedMember;
   if (state.memberPhotos && state.memberPhotos[member]) {
     delete state.memberPhotos[member];
     saveGame();
-    renderMartinSpotlight();
+    renderMemberProfile();
   }
 }
 
-function renderMartinSpotlight() {
-  const member = state.selectedMember || 'Martin';
-  const quotes = MEMBER_QUOTES[member] || MEMBER_QUOTES.Martin;
-  currentQuoteIdx = currentQuoteIdx % quotes.length;
+function renderMemberProfile() {
+  const member = MEMBERS[state.selectedMember] || MEMBERS.Martin;
 
-  document.querySelectorAll('.member-pill').forEach((btn) => {
-    const active = btn.dataset.member === member;
+  document.querySelectorAll('.member-pill').forEach(btn => {
+    const active = btn.dataset.member === state.selectedMember;
     btn.className = active
       ? 'member-pill tap-btn shrink-0 px-3 py-1 rounded-full text-xs font-bold border border-[#fbbf24] bg-[#fbbf24]/20 text-[#fbbf24]'
       : 'member-pill tap-btn shrink-0 px-3 py-1 rounded-full text-xs font-bold border border-[#1f3026] bg-[#121c16] text-[#94a3b8]';
@@ -791,66 +820,31 @@ function renderMartinSpotlight() {
   const frame = document.getElementById('martinSpotlightFrame');
   const resetBtn = document.getElementById('resetMartinPhotoBtn');
 
-  if (badge) badge.textContent = `👑 Rincón de ${member}`;
-  if (role) role.textContent = MEMBER_ROLES[member] || 'CORTIS';
-  if (quoteEl) quoteEl.textContent = quotes[currentQuoteIdx];
-  if (captionEl) captionEl.textContent = `My Bias ${member} ★`;
-  if (photoBtnText) photoBtnText.textContent = `Poner mi foto de ${member}`;
+  if (badge) badge.textContent = `👑 ${member.badgeTitle}`;
+  if (role) role.textContent = member.role;
+  if (quoteEl) quoteEl.textContent = member.quote;
+  if (captionEl) captionEl.textContent = member.polaroidCaption;
+  if (photoBtnText) photoBtnText.textContent = `Poner mi foto de ${member.name}`;
 
-  const customPhoto = state.memberPhotos && state.memberPhotos[member];
+  const customPhoto = state.memberPhotos && state.memberPhotos[state.selectedMember];
   if (frame) {
     if (customPhoto) {
-      frame.innerHTML = `<img src="${customPhoto}" alt="${member}" class="w-full h-full object-cover" />`;
+      frame.innerHTML = `<img src="${customPhoto}" alt="${member.name}" class="w-full h-full object-cover" />`;
     } else if (typeof getMemberPortraitSVG === 'function') {
-      frame.innerHTML = getMemberPortraitSVG(member, 1);
-    } else {
-      frame.innerHTML = `<span class="font-display font-extrabold text-lg text-[#fbbf24]">${member[0]}</span>`;
+      frame.innerHTML = getMemberPortraitSVG(state.selectedMember, 1) || '';
     }
   }
   if (resetBtn) {
     resetBtn.classList.toggle('hidden', !customPhoto);
   }
 }
-document.addEventListener('click', function (e) {
+
+document.addEventListener('click', function(e) {
   const pill = e.target.closest('.member-pill');
   if (!pill) return;
-  const memberName = pill.dataset.member;
-  if (memberName) {
-    selectMember(memberName);
-  }
+  const name = pill.dataset.member;
+  if (name) selectMember(name);
 });
-
-
-    
-
-    function resizeImageToDataURL(file, callback) {
-      const reader = new FileReader();
-      reader.onload = function(ev) {
-        const img = new Image();
-        img.onload = function() {
-          const canvas = document.createElement('canvas');
-          const maxSide = 420;
-          let w = img.width;
-          let h = img.height;
-          if (w > h && w > maxSide) {
-            h = Math.round(h * (maxSide / w));
-            w = maxSide;
-          } else if (h > maxSide) {
-            w = Math.round(w * (maxSide / h));
-            h = maxSide;
-          }
-          canvas.width = w;
-          canvas.height = h;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, w, h);
-          callback(canvas.toDataURL('image/jpeg', 0.82));
-        };
-        img.src = ev.target.result;
-      };
-      reader.readAsDataURL(file);
-    }
-
-    
 
     /***********************************************************
      * 3. NAVEGACIÓN ENTRE PESTAÑAS
