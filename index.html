@@ -188,46 +188,56 @@
   <!-- ======================================================= -->
   <!-- RINCÓN DE MARTIN (BIAS SPOTLIGHT BANNER)                -->
   <!-- ======================================================= -->
-  <section class="max-w-3xl w-full mx-auto px-4 pt-3">
-    <div class="bg-gradient-to-r from-[#132219] via-[#17261c] to-[#231d0e] border border-[#fbbf24]/50 rounded-3xl p-3.5 sm:p-4 flex items-center gap-3.5 sm:gap-4 shadow-lg">
-      <!-- Marco Polaroid de Martin (Ilustración SVG o Foto subida por la usuaria) -->
-      <div class="shrink-0 bg-white p-1.5 pb-3 rounded-xl shadow-md w-24 sm:w-28 text-center">
-        <div id="martinSpotlightFrame" class="w-full aspect-square rounded-lg overflow-hidden bg-[#101c15] flex items-center justify-center">
-          <!-- Renderizado por JS (SVG de Martin o foto personalizada) -->
+    <section class="max-w-3xl w-full mx-auto px-4 pt-3">
+    <!-- Selector de los 5 integrantes -->
+    <div id="memberSelector" class="flex items-center gap-1.5 overflow-x-auto pb-2 mb-2">
+      <button type="button" data-member="James" onclick="selectMember('James')" class="member-pill tap-btn shrink-0 px-3 py-1 rounded-full text-xs font-bold border border-[#1f3026] bg-[#121c16] text-[#94a3b8]">James</button>
+      <button type="button" data-member="Juhoon" onclick="selectMember('Juhoon')" class="member-pill tap-btn shrink-0 px-3 py-1 rounded-full text-xs font-bold border border-[#1f3026] bg-[#121c16] text-[#94a3b8]">Juhoon</button>
+      <button type="button" data-member="Martin" onclick="selectMember('Martin')" class="member-pill tap-btn shrink-0 px-3 py-1 rounded-full text-xs font-bold border border-[#fbbf24] bg-[#fbbf24]/20 text-[#fbbf24]">Martin</button>
+      <button type="button" data-member="Seonghyeon" onclick="selectMember('Seonghyeon')" class="member-pill tap-btn shrink-0 px-3 py-1 rounded-full text-xs font-bold border border-[#1f3026] bg-[#121c16] text-[#94a3b8]">Seonghyeon</button>
+      <button type="button" data-member="Keonho" onclick="selectMember('Keonho')" class="member-pill tap-btn shrink-0 px-3 py-1 rounded-full text-xs font-bold border border-[#1f3026] bg-[#121c16] text-[#94a3b8]">Keonho</button>
+    </div>
+
+    <div class="bg-gradient-to-r from-[#132219] via-[#17261c] to-[#231d0e] border border-[#fbbf24]/50 rounded-3xl p-3.5 sm:p-4">
+      <div class="flex items-center gap-3.5 sm:gap-4">
+        <!-- Marco Polaroid -->
+        <div class="shrink-0 bg-white p-1.5 pb-3 rounded-xl shadow-md w-24 sm:w-28 text-center">
+          <div id="martinSpotlightFrame" class="w-full aspect-square rounded-lg overflow-hidden bg-[#101c15] flex items-center justify-center"></div>
+          <div id="memberPolaroidCaption" class="font-hand text-black font-bold text-sm leading-none mt-1.5">My Bias Martin ★</div>
         </div>
-        <div class="font-hand text-black font-bold text-sm leading-none mt-1.5">My Bias Martin ★</div>
-      </div>
 
-      <!-- Info y mensaje diario de Martin -->
-      <div class="flex-1 min-w-0">
-        <div class="flex flex-wrap items-center gap-1.5 mb-1">
-          <span class="px-2 py-0.5 rounded-full bg-[#fbbf24]/20 text-[#fbbf24] text-[10px] font-extrabold uppercase tracking-wider">
-            👑 Rincón de Martin
-          </span>
-          <span class="text-[11px] text-[#39ff14] font-bold">Líder • CORTIS</span>
-        </div>
+        <!-- Info y mensajes por integrante -->
+        <div class="flex-1 min-w-0">
+          <div class="flex flex-wrap items-center gap-1.5 mb-1">
+            <span id="memberCornerBadge" class="px-2 py-0.5 rounded-full bg-[#fbbf24]/20 text-[#fbbf24] text-[10px] font-extrabold uppercase tracking-wider">
+              👑 Rincón de Martin
+            </span>
+            <span id="memberRoleLabel" class="text-[11px] text-[#39ff14] font-bold">Líder • CORTIS</span>
+          </div>
 
-        <p id="martinDailyQuote" class="text-xs sm:text-sm text-slate-100 italic leading-snug mb-2.5">
-          "¡Hola COER! Hoy vamos a colorear fuera de las líneas juntos. ¡Tú puedes con todo!"
-        </p>
+          <p id="martinDailyQuote" class="text-xs sm:text-sm text-slate-100 italic leading-snug mb-2.5">
+            "¡Hola COER! Hoy vamos a colorear fuera de las líneas juntos. ¡Tú puedes con todo!"
+          </p>
 
-        <div class="flex flex-wrap items-center gap-2">
-          <button type="button" onclick="nextMartinQuote()" class="tap-btn px-2.5 py-1.5 rounded-xl bg-[#1e3326] border border-[#39ff14]/40 text-[#39ff14] text-[11px] font-bold">
-            💌 Otro mensaje
-          </button>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="nextMartinQuote()" class="tap-btn px-2.5 py-1.5 rounded-xl bg-[#1e3326] border border-[#39ff14]/40 text-[#39ff14] text-[11px] font-bold">
+              💌 Otro mensaje
+            </button>
 
-          <label class="tap-btn px-2.5 py-1.5 rounded-xl bg-[#fbbf24]/20 border border-[#fbbf24]/60 text-[#fbbf24] text-[11px] font-bold cursor-pointer">
-            📷 Poner mi foto de Martin
-            <input type="file" accept="image/*" class="hidden" onchange="handleMartinCustomPhoto(event)" />
-          </label>
+            <label class="tap-btn px-2.5 py-1.5 rounded-xl bg-[#fbbf24]/20 border border-[#fbbf24]/60 text-[#fbbf24] text-[11px] font-bold cursor-pointer">
+              📷 <span id="memberPhotoBtnText">Poner mi foto de Martin</span>
+              <input type="file" accept="image/*" class="hidden" onchange="handleMartinCustomPhoto(event)" />
+            </label>
 
-          <button type="button" id="resetMartinPhotoBtn" onclick="resetMartinCustomPhoto()" class="hidden tap-btn px-2 py-1.5 rounded-xl bg-white/10 text-slate-300 text-[10px] font-bold">
-            ↺ Ilustración
-          </button>
+            <button type="button" id="resetMartinPhotoBtn" onclick="resetMartinPhoto()" class="hidden tap-btn px-2 py-1.5 rounded-xl bg-white/10 border border-white/20 text-slate-200 text-[11px] font-bold">
+              ↺ Ilustración
+            </button>
+          </div>
         </div>
       </div>
     </div>
   </section>
+
 
   <!-- ======================================================= -->
   <!-- NAVEGACIÓN PRINCIPAL (4 PESTAÑAS)                       -->
@@ -675,72 +685,135 @@
      ***********************************************************/
     const SAVE_KEY = 'cortis_martin_edition_v1';
     let state = {
-      points: 350,
-      cards: {},          // { cardId: count }
-      martinPhoto: null,  // DataURL si la usuaria sube foto de Martin
-      cardPhotos: {}      // { cardId: DataURL }
-    };
+  points: 350,
+  cards: {},
+  memberPhotos: {},
+  selectedMember: 'Martin',
+  cardPhotos: {}
+};
 
-    const MARTIN_QUOTES = [
-      "\"¡Hola COER! Hoy vamos a colorear fuera de las líneas juntos. ¡Tú puedes con todo!\"",
-      "\"Gracias por elegirme como tu bias. Siempre voy a dar mi 100% en el escenario por ti 💚\"",
-      "\"¿Ya jugaste la Sopa de Letras? ¡Busca mi nombre primero, jeje! 👑\"",
-      "\"No importa qué tan difícil sea el día, recuerda que eres parte de mi universo COER ✨\"",
-      "\"Cuando canto GreenGreen o GO!, siempre busco tu energía entre el público 🔥\""
-    ];
-    let currentQuoteIdx = 0;
+    const MEMBER_QUOTES = {
+  James: [
+    '"¡Hola COER! Hoy es un gran día para darlo todo y disfrutar cada momento."',
+    '"Sigue brillando a tu propio ritmo; tu energía suma un montón."',
+    '"Un paso a la vez también es avanzar. ¡Ánimo, COER!"'
+  ],
+  Juhoon: [
+    '"¡Hola COER! Respira hondo, sonríe un poquito y sigue adelante."',
+    '"Tu esfuerzo diario se nota, aunque a veces parezca pequeño."',
+    '"Hoy también hay algo bonito por descubrir. ¡Vamos con todo!"'
+  ],
+  Martin: [
+    '"¡Hola COER! Hoy vamos a colorear fuera de las líneas juntos. ¡Tú puedes con todo!"',
+    '"Gracias por elegirme como tu bias. Siempre voy a dar mi 100% en el escenario por ti 💚"',
+    '"¿Ya jugaste la Sopa de Letras? ¡Busca mi nombre primero, jeje! 👀"',
+    '"No importa qué tan difícil sea el día, recuerda que eres parte de mi universo COER ✨"',
+    '"Cuando canto GreenGreen o GO!, siempre busco tu energía entre el público 🔥"'
+  ],
+  Seonghyeon: [
+    '"¡Hola COER! Que hoy te pasen cosas buenas y tranquilas."',
+    '"No te exijas de más; descansa cuando lo necesites y sigue con calma."',
+    '"¡Tú puedes lograr lo que te propongas! Seguimos aquí contigo."'
+  ],
+  Keonho: [
+    '"¡Hola COER! ¡A romperla hoy con toda la actitud!"',
+    '"Cada reto superado te hace más fuerte. ¡No te rindas!"',
+    '"Gracias por estar aquí y apoyar siempre. ¡Vamos, COER!"'
+  ]
+};
 
-    function loadGame() {
-      try {
-        const raw = localStorage.getItem(SAVE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (typeof parsed.points === 'number') state.points = parsed.points;
-          if (parsed.cards && typeof parsed.cards === 'object') state.cards = parsed.cards;
-          if (typeof parsed.martinPhoto === 'string') state.martinPhoto = parsed.martinPhoto;
-          if (parsed.cardPhotos && typeof parsed.cardPhotos === 'object') state.cardPhotos = parsed.cardPhotos;
-        }
-      } catch (e) {}
-      refreshUI();
-      renderMartinSpotlight();
+const MEMBER_ROLES = {
+  James: 'COER Energy • CORTIS',
+  Juhoon: 'COER Vibe • CORTIS',
+  Martin: 'Líder • CORTIS',
+  Seonghyeon: 'COER Spark • CORTIS',
+  Keonho: 'COER Shine • CORTIS'
+};
+
+function selectMember(name) {
+  if (!MEMBER_QUOTES[name]) return;
+  state.selectedMember = name;
+  currentQuoteIdx = 0;
+  saveGame();
+  renderMartinSpotlight();
+}
+
+function nextMartinQuote() {
+  const member = state.selectedMember || 'Martin';
+  const list = MEMBER_QUOTES[member] || MEMBER_QUOTES.Martin;
+  currentQuoteIdx = (currentQuoteIdx + 1) % list.length;
+  renderMartinSpotlight();
+}
+
+function handleMartinCustomPhoto(event) {
+  const file = event.target.files && event.target.files[0];
+  if (!file) return;
+  const member = state.selectedMember || 'Martin';
+  const reader = new FileReader();
+  reader.onload = function (e) {
+    if (!state.memberPhotos || typeof state.memberPhotos !== 'object') {
+      state.memberPhotos = {};
     }
+    state.memberPhotos[member] = e.target.result;
+    saveGame();
+    renderMartinSpotlight();
+  };
+  reader.readAsDataURL(file);
+  event.target.value = '';
+}
 
-    function saveGame() {
-      try {
-        localStorage.setItem(SAVE_KEY, JSON.stringify(state));
-      } catch (e) {}
-      refreshUI();
-    }
+function resetMartinPhoto() {
+  const member = state.selectedMember || 'Martin';
+  if (state.memberPhotos && state.memberPhotos[member]) {
+    delete state.memberPhotos[member];
+    saveGame();
+    renderMartinSpotlight();
+  }
+}
 
-    function updatePoints(delta) {
-      state.points = Math.max(0, state.points + delta);
-      saveGame();
-    }
+function renderMartinSpotlight() {
+  const member = state.selectedMember || 'Martin';
+  const quotes = MEMBER_QUOTES[member] || MEMBER_QUOTES.Martin;
+  currentQuoteIdx = currentQuoteIdx % quotes.length;
 
-    function refreshUI() {
-      document.getElementById('pointsDisplay').textContent = state.points;
-      const unlocked = Object.keys(state.cards).length;
-      document.getElementById('badgeCount').textContent = `(${unlocked}/18)`;
-      const binderLabel = document.getElementById('binderCountLabel');
-      if (binderLabel) binderLabel.textContent = `${unlocked} / 18`;
-    }
+  document.querySelectorAll('.member-pill').forEach((btn) => {
+    const active = btn.dataset.member === member;
+    btn.className = active
+      ? 'member-pill tap-btn shrink-0 px-3 py-1 rounded-full text-xs font-bold border border-[#fbbf24] bg-[#fbbf24]/20 text-[#fbbf24]'
+      : 'member-pill tap-btn shrink-0 px-3 py-1 rounded-full text-xs font-bold border border-[#1f3026] bg-[#121c16] text-[#94a3b8]';
+  });
 
-    function renderMartinSpotlight() {
-      const frame = document.getElementById('martinSpotlightFrame');
-      const resetBtn = document.getElementById('resetMartinPhotoBtn');
-      if (state.martinPhoto) {
-        frame.innerHTML = `<img src="${state.martinPhoto}" alt="Martin" class="w-full h-full object-cover" />`;
-        resetBtn.classList.remove('hidden');
-      } else {
-        frame.innerHTML = getMemberPortraitSVG('Martin', 1);
-        resetBtn.classList.add('hidden');
-      }
-    }
+  const badge = document.getElementById('memberCornerBadge');
+  const role = document.getElementById('memberRoleLabel');
+  const quoteEl = document.getElementById('martinDailyQuote');
+  const captionEl = document.getElementById('memberPolaroidCaption');
+  const photoBtnText = document.getElementById('memberPhotoBtnText');
+  const frame = document.getElementById('martinSpotlightFrame');
+  const resetBtn = document.getElementById('resetMartinPhotoBtn');
 
-    function nextMartinQuote() {
-      currentQuoteIdx = (currentQuoteIdx + 1) % MARTIN_QUOTES.length;
-      document.getElementById('martinDailyQuote').textContent = MARTIN_QUOTES[currentQuoteIdx];
+  if (badge) badge.textContent = `👑 Rincón de ${member}`;
+  if (role) role.textContent = MEMBER_ROLES[member] || 'CORTIS';
+  if (quoteEl) quoteEl.textContent = quotes[currentQuoteIdx];
+  if (captionEl) captionEl.textContent = `My Bias ${member} ★`;
+  if (photoBtnText) photoBtnText.textContent = `Poner mi foto de ${member}`;
+
+  const customPhoto = state.memberPhotos && state.memberPhotos[member];
+  if (frame) {
+    if (customPhoto) {
+      frame.innerHTML = `<img src="${customPhoto}" alt="${member}" class="w-full h-full object-cover" />`;
+    } else if (typeof getMemberPortraitSVG === 'function') {
+      frame.innerHTML = getMemberPortraitSVG(member, 1);
+    } else {
+      frame.innerHTML = `<span class="font-display font-extrabold text-lg text-[#fbbf24]">${member[0]}</span>`;
     }
+  }
+  if (resetBtn) {
+    resetBtn.classList.toggle('hidden', !customPhoto);
+  }
+}
+
+
+    
 
     function resizeImageToDataURL(file, callback) {
       const reader = new FileReader();
@@ -769,21 +842,7 @@
       reader.readAsDataURL(file);
     }
 
-    function handleMartinCustomPhoto(event) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-      resizeImageToDataURL(file, (dataUrl) => {
-        state.martinPhoto = dataUrl;
-        saveGame();
-        renderMartinSpotlight();
-      });
-    }
-
-    function resetMartinCustomPhoto() {
-      state.martinPhoto = null;
-      saveGame();
-      renderMartinSpotlight();
-    }
+    
 
     /***********************************************************
      * 3. NAVEGACIÓN ENTRE PESTAÑAS
